@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#555555">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Kalkulaator">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Töökoja kalkulaator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&family=Noto+Serif:ital@1&family=Roboto+Condensed:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'DSEG7';src:url(data:font/woff2;base64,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) format('woff2');font-weight:normal;font-style:normal;font-display:block}
+:root{
+  --body:#545454; --body2:#4b4b4b; --key:#3b3b3b; --keyhi:#474747; --edge:#232323;
+  --txt:#f4f4f4; --mut:#bdbdbd; --acc:#ebc02a; --red:#cc0d0d; --mem:#8d84ff;
+  --lcd:#8db596; --lcd2:#86ad8f; --lcdtxt:#0d140e; --lcdfaint:#3d5a43; --warn:#a01010;
+  --sans:'Noto Sans','Droid Sans',Roboto,system-ui,sans-serif;
+  --cond:'Roboto Condensed','Noto Sans',system-ui,sans-serif;
+  --serif:'Noto Serif','Times New Roman',serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--body);color:var(--txt);font-family:var(--sans);touch-action:manipulation;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;max-width:560px;margin:0 auto;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding:0}
+input,select{font:inherit}
+i.s,.it{font-family:var(--serif);font-style:italic}
+sup{font-size:.58em;line-height:0}
+
+/* klassikaline nupp */
+.key{background:linear-gradient(180deg,#444 0%,#3a3a3a 45%,#353535 100%);border:2px solid var(--edge);border-radius:9px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13), inset 0 -2px 0 rgba(0,0,0,.25), 0 2px 3px rgba(0,0,0,.45);
+  color:var(--txt);display:flex;align-items:center;justify-content:center;font-family:var(--sans)}
+.key:active,.key.dn{background:linear-gradient(180deg,#363636,#3e3e3e);box-shadow:inset 0 2px 4px rgba(0,0,0,.5);transform:translateY(1px)}
+.key.on,.key.yel{background:linear-gradient(180deg,#f2cb33,#e3b820);color:#151515;border-color:#2a2a2a}
+.key.red{background:linear-gradient(180deg,#d81313,#c40b0b);color:#fff}
+.key.mem{color:var(--mem)}
+
+/* ülariba */
+.top{display:flex;align-items:center;gap:8px;padding:8px 10px 4px;font-family:var(--cond);font-size:14px;color:var(--acc)}
+.top select{background:var(--key);color:var(--acc);border:2px solid var(--edge);border-radius:7px;padding:3px 6px;font-family:var(--cond);font-size:14px;max-width:56%}
+.top select option{background:#333;color:#eee}
+.top .dens{white-space:nowrap;color:var(--mut)}
+.top input{width:64px;background:var(--lcd);border:2px solid #3a3a3a;color:var(--lcdtxt);border-radius:4px;padding:2px 5px;font-size:13px}
+.top .sp{flex:1}
+
+/* sakid */
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:4px 8px 8px}
+.tabs .key{height:36px;font-family:var(--cond);font-size:16px}
+
+.view{display:none;flex:1;min-height:0;flex-direction:column;padding:0 8px 8px}
+.view.on{display:flex}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* LCD */
+.lcdbox{background:#3a3a3a;border-radius:4px;padding:5px;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.lcd{background:var(--lcd);color:var(--lcdtxt);padding:4px 12px 6px;position:relative;height:118px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.lcd .flags{position:absolute;top:3px;left:12px;font-family:var(--cond);font-size:15px;display:flex;gap:14px}
+.lcd .flags span{opacity:0}
+.lcd .flags span.on{opacity:1}
+.lcd .hbtn{position:absolute;top:3px;right:8px;font-family:var(--cond);font-size:14px;color:var(--lcdtxt);opacity:.75;padding:1px 4px}
+.lcd .expr{font-family:var(--cond);font-size:19px;text-align:right;white-space:nowrap;overflow:hidden;direction:rtl;min-height:24px;margin-top:20px}
+.lcd .expr bdi{direction:ltr;unicode-bidi:isolate}
+.lcd .res{font-family:'DSEG7',monospace;font-size:44px;text-align:right;line-height:1.05;white-space:nowrap;padding-right:6px;color:var(--lcdtxt)}
+.lcd .res.prev{color:#2c4532}
+#v-calc{position:relative}
+.hist{display:none;position:absolute;left:8px;right:8px;top:var(--histTop,140px);bottom:8px;z-index:5;background:#3a3a3a;border:2px solid var(--edge);border-radius:8px;overflow-y:auto;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.hist .hhead{position:sticky;top:0;background:#2e2e2e;color:var(--acc);justify-content:space-between;font-size:15px;z-index:1}
+.hist .hhead b{font-weight:500}
+.hist.on{display:block}
+.hist div{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-bottom:1px solid #2c2c2c;font-family:var(--cond);font-size:16px}
+.hist div span:first-child{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist div span:last-child{color:var(--acc);white-space:nowrap}
+.hist .empty{color:#999;justify-content:center}
+
+/* klahvistik */
+.pad{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:2px}
+.frow{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:0 7px;min-height:0}
+.nrow{flex:6.2;display:grid;grid-template-columns:repeat(5,1fr);gap:0 8px;min-height:0;padding-top:7px}
+.kw{display:flex;flex-direction:column;min-height:0}
+.sl{height:24px;flex:none;display:flex;align-items:flex-end;justify-content:center;font-family:var(--sans);font-size:17px;color:var(--acc);white-space:nowrap;padding-bottom:1px;transition:opacity .1s}
+.sl.mem{color:var(--acc)}
+body.shift .sl{text-shadow:0 0 6px rgba(235,192,42,.55)}
+.kw .key{flex:1;min-height:0;font-size:25px;width:100%}
+.frow .key{font-size:23px}
+.frow .key.sm{font-size:19px;font-family:var(--cond)}
+.nrow .key{font-size:38px;font-weight:400}
+.nrow .key.red{font-size:30px}
+.nrow .key.op{font-size:42px}
+.nrow .key.eq{font-size:44px}
+.frow .key.shiftk{font-family:var(--cond);font-size:20px}
+
+/* vormid */
+.card{background:var(--body2);border:2px solid #3d3d3d;border-radius:10px;padding:10px;margin-bottom:8px}
+.seg{display:flex;gap:6px;margin-bottom:8px}
+.seg .key{flex:1;height:38px;font-family:var(--cond);font-size:15px}
+.row{display:flex;align-items:center;gap:8px;margin:7px 0}
+.row label{width:104px;font-family:var(--cond);font-size:15px;color:var(--acc);line-height:1.15}
+.row label small{display:block;color:var(--mut);font-size:12px}
+.row label b{font-weight:500;color:var(--txt)}
+.lin{flex:1;min-width:0;background:var(--lcd);border:3px solid #3a3a3a;color:var(--lcdtxt);border-radius:4px;
+  padding:5px 9px 4px;font-family:'DSEG7',var(--cond);font-size:21px;text-align:right;outline:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.lin::placeholder{font-family:var(--cond);font-size:15px;color:var(--lcdfaint);opacity:.8}
+.lin:focus{border-color:#6c6c6c}
+.lin.given{border-color:var(--acc)}
+.lin.calc{color:#25402b;background:var(--lcd2)}
+.row .u{width:30px;font-family:var(--cond);font-size:14px;color:var(--mut)}
+.send{width:40px;height:40px;font-size:17px;color:var(--mem)}
+.msg{font-family:var(--cond);font-size:14px;min-height:19px;margin-top:4px;color:var(--mut)}
+.msg.err{color:#ff9b8c}
+.msg.note{color:var(--acc)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.hdr h3{margin:0;font-family:var(--cond);font-size:17px;font-weight:500}
+.ibtn{width:34px;height:34px;flex:none;border-radius:50%;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--acc)}
+.info{display:none;font-size:13.5px;line-height:1.6;background:#3a3a3a;border-radius:8px;padding:8px 10px;margin-bottom:8px;color:#e6e6e6}
+.info.on{display:block}
+.info code{color:var(--acc);font-family:var(--cond);font-size:14.5px}
+svg.tri{width:100%;height:auto;display:block;margin:2px 0 4px}
+.clr{height:34px;padding:0 14px;font-family:var(--cond);font-size:14px;color:var(--mut)}
+.out{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:15px;align-items:baseline}
+.out span:nth-child(odd){color:var(--mut);font-family:var(--cond)}
+.out span:nth-child(even){text-align:right;font-family:'DSEG7',var(--cond);color:var(--txt);font-size:17px}
+.out span.big{color:var(--acc);font-size:24px}
+.out span.tap{cursor:pointer}
+.out em{font-style:normal;font-family:var(--cond);font-size:13px;color:var(--mut);margin-left:4px}
+.shapes,.ftools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.ftools{grid-template-columns:repeat(4,1fr)}
+.shapes .key,.ftools .key{flex-direction:column;gap:2px;padding:6px 2px 5px;font-family:var(--cond);font-size:13px;color:var(--mut);min-height:52px;line-height:1.1;text-align:center}
+.shapes .key svg{width:30px;height:24px}
+.ftools .key b{font-size:18px;font-weight:500;color:var(--txt)}
+.shapes .key.on,.ftools .key.on{color:#151515}
+.shapes .key.on b,.ftools .key.on b{color:#151515}
+.small{font-family:var(--cond);font-size:13px;color:#a9a9a9;margin-top:6px}
+.formula{font-family:var(--cond);font-size:15px;color:var(--mut);background:#3a3a3a;border-radius:6px;padding:6px 9px;margin-bottom:6px}
+.formula b{color:var(--acc);font-weight:500}
+details{margin-top:2px}
+summary{cursor:pointer;color:var(--acc);font-family:var(--cond);font-size:15px;padding:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;font-family:var(--cond)}
+td,th{padding:6px 6px;border-bottom:1px solid #3e3e3e;text-align:right}
+th{color:var(--mut);font-weight:400;font-size:13px}
+td:first-child,th:first-child{text-align:left;color:var(--acc)}
+tr.hl td{background:#6a5d22}
+.medrow{display:grid;grid-template-columns:1fr 66px 62px 34px;gap:5px;align-items:center;margin:5px 0}
+.medh span{font-family:var(--cond);font-size:12px;color:var(--mut);text-align:right}
+.medh span:first-child{text-align:left}
+.ein{width:100%;min-width:0;background:#3a3a3a;border:1px solid #5a5a5a;color:var(--txt);border-radius:5px;padding:7px 6px;font-family:var(--cond);font-size:15px}
+.ein.num{text-align:right}
+.medrow .key{height:34px;font-size:15px;color:#ff9b8c}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <select id="mat" aria-label="Materjal"></select>
+  <span class="dens" id="densLbl"></span>
+  <span class="sp"></span>
+</div>
+
+<div class="tabs">
+  <button class="key on" data-t="calc">Kalk</button>
+  <button class="key" data-t="tri">△</button>
+  <button class="key" data-t="wt">Kaal</button>
+  <button class="key" data-t="inch">″↔mm</button>
+  <button class="key" data-t="fin">€ %</button>
+</div>
+
+<!-- ============ KALKULAATOR ============ -->
+<section class="view on" id="v-calc">
+  <div class="lcdbox"><div class="lcd" id="lcd">
+    <div class="flags"><span id="fS">S</span><span id="fM">M</span><span class="on">DEG</span></div>
+    <button class="hbtn" id="hbtn">ajalugu ▾</button>
+    <div class="expr"><bdi id="expr"></bdi></div>
+    <div class="res" id="res">0.</div>
+  </div></div>
+  <div class="hist" id="hist"></div>
+  <div class="pad" id="pad"></div>
+</section>
+
+<!-- ============ KOLMNURK ============ -->
+<section class="view scroll" id="v-tri">
+  <div class="card">
+    <div class="seg" id="triMode">
+      <button class="key on" data-m="right">Täisnurkne</button>
+      <button class="key" data-m="gen">Suvaline</button>
+    </div>
+    <div class="hdr">
+      <h3 id="triTitle">Täida 2 välja (vähemalt 1 külg)</h3>
+      <button class="key ibtn" id="triInfoBtn" aria-label="Info">i</button>
+    </div>
+    <div class="info" id="triInfo"></div>
+    <svg class="tri" id="triSvg" viewBox="0 0 300 150"></svg>
+    <div id="triFields"></div>
+    <div class="msg" id="triMsg"></div>
+    <div class="out" id="triOut" style="margin-top:6px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+      <span class="small">↗ saadab väärtuse kalkulaatorisse</span>
+      <button class="key clr" id="triClr">Tühjenda</button>
+    </div>
+  </div>
+  <div class="small" style="padding:0 4px">Kollase raamiga = sinu sisestus, tuhmim = arvutatud. Uus sisestus asendab kõige vanema. Väljale võib kirjutada ka tehte, nt 40-2*3.</div>
+</section>
+
+<!-- ============ KAAL ============ -->
+<section class="view scroll" id="v-wt">
+  <div class="card">
+    <div class="shapes" id="shapes"></div>
+    <div id="wtFields"></div>
+    <div class="row"><label>Kogus</label><input class="lin" id="wtQty" inputmode="decimal" value="1"><span class="u">tk</span></div>
+    <div class="row"><label>Hind<small id="wtPriceHint"></small></label><input class="lin" id="wtPrice" inputmode="decimal" placeholder="pole määratud"><span class="u">€/kg</span></div>
+    <div id="wtSaveRow" style="display:none;text-align:right"><button class="key clr" id="wtSave">Salvesta see hind vaikimisi</button></div>
+  </div>
+  <div class="card">
+    <div class="out" id="wtOut"></div>
+    <div class="small" id="wtMat"></div>
+  </div>
+  <div class="card">
+    <details id="matEd">
+      <summary>Materjalid ja hinnad (muuda)</summary>
+      <div class="medrow medh"><span>Materjal</span><span>kg/m³</span><span>€/kg</span><span></span></div>
+      <div id="matList"></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px">
+        <button class="key clr" id="matAdd">+ Lisa materjal</button>
+        <button class="key clr" id="matReset">Taasta vaikimisi</button>
+      </div>
+      <div class="small">Muudatused salvestuvad kohe sellesse seadmesse.</div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ TOLLID ============ -->
+<section class="view scroll" id="v-inch">
+  <div class="card">
+    <div class="row"><label>mm</label><input class="lin" id="inMm" inputmode="decimal"><button class="key send" data-send="inMm">↗</button></div>
+    <div class="row"><label>tolli<small>kümnendtoll</small></label><input class="lin" id="inIn" inputmode="decimal"><button class="key send" data-send="inIn">↗</button></div>
+    <div class="row"><label>murdtoll</label><input class="lin" id="inFr" placeholder="nt 1 3/8"><span class="u">″</span></div>
+    <div class="seg" id="denSeg" style="margin-top:10px">
+      <button class="key" data-d="16">1/16</button><button class="key" data-d="32">1/32</button><button class="key on" data-d="64">1/64</button>
+    </div>
+    <div class="msg" id="inMsg"></div>
+  </div>
+  <div class="card">
+    <details id="inTblWrap">
+      <summary>Tabel: 1/16″ sammuga 0–1″</summary>
+      <table id="inTbl"></table>
+    </details>
+  </div>
+</section>
+
+<!-- ============ FINANTS ============ -->
+<section class="view scroll" id="v-fin">
+  <div class="ftools" id="ftools"></div>
+  <div class="card">
+    <div class="hdr">
+      <h3 id="finTitle"></h3>
+      <button class="key ibtn" id="finInfoBtn" aria-label="Info">i</button>
+    </div>
+    <div class="info" id="finInfo"></div>
+    <div class="formula" id="finFormula"></div>
+    <div id="finFields"></div>
+    <div class="msg" id="finMsg"></div>
+    <div class="out" id="finOut" style="margin-top:6px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+      <span class="small">Puuduta tulemust → kalkulaatorisse</span>
+      <button class="key clr" id="finClr">Tühjenda</button>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ===================== ÜLDINE ===================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('tk_'+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('tk_'+k, JSON.stringify(v)); }catch(e){} }
+};
+const D2R = Math.PI/180;
+
+/* arvu vorming: kümnendpunkt nagu klassikalisel kalkulaatoril */
+function fmt(x, maxDec){
+  if (x==null || !isFinite(x)) return 'Error';
+  if (Math.abs(x) < 1e-12) x = 0;
+  const a = Math.abs(x);
+  if (a !== 0 && (a >= 1e12 || a < 1e-7)) return x.toExponential(7).replace(/\.?0+e/, 'e');
+  let v = parseFloat(x.toPrecision(11));
+  if (maxDec != null) v = parseFloat(v.toFixed(maxDec));
+  let s = String(v);
+  if (s.includes('e')) s = v.toFixed(10).replace(/\.?0+$/,'');
+  return s;
+}
+/* raha: tuhanded tühikuga, 2 kohta */
+function money(x){
+  if (x==null || !isFinite(x)) return '–';
+  const neg = x < 0; const s = Math.abs(x).toFixed(2).split('.');
+  return (neg?'-':'') + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + '.' + s[1];
+}
+
+/* ---------- avaldise parser (nurgad kraadides) ---------- */
+const FUNCS = /^(asin|acos|atan|sin|cos|tan|sqrt|cbrt|ln|log)$/;
+function evaluate(src, ans){
+  const re = /\s*(\d+\.?\d*(?:e[+-]?\d+)?|\.\d+|euler|asin|acos|atan|sin|cos|tan|sqrt|cbrt|ln|log|pi|π|ans|rt|dp|[-+*/^()%!×÷−])/iy;
+  const toks = []; let m; re.lastIndex = 0;
+  src = String(src).replace(/,/g,'.');
+  while (re.lastIndex < src.length) {
+    const save = re.lastIndex;
+    m = re.exec(src);
+    if (!m) { if (/^\s*$/.test(src.slice(save))) break; throw new Error('süntaks'); }
+    let t = m[1].toLowerCase();
+    if (t==='×') t='*'; if (t==='÷') t='/'; if (t==='−') t='-'; if (t==='π') t='pi';
+    toks.push(t);
+  }
+  let i = 0;
+  const peek = () => toks[i];
+  const isNum = t => t!=null && /^[\d.]/.test(t);
+  const startsPrimary = t => t!=null && (isNum(t) || t==='(' || t==='pi' || t==='euler' || t==='ans' || FUNCS.test(t));
+  const clean = x => Math.abs(x) < 1e-15 ? 0 : x;
+  function expr(){
+    let v = term();
+    while (peek()==='+' || peek()==='-') {
+      const o = toks[i++]; let r = term();
+      if (toks[i-1]==='%') r = v*r;            // 200 + 10% = 220
+      v = o==='+' ? v+r : v-r;
+    }
+    return v;
+  }
+  function term(){
+    let v = unary();
+    for(;;){
+      const t = peek();
+      if (t==='*' || t==='/') { i++; const r = unary(); v = t==='*' ? v*r : v/r; }
+      else if (t==='dp') { i++; const r = unary(); v = (r - v) / v * 100; }   // a Δ% b
+      else if (startsPrimary(t)) { v *= unary(); }
+      else break;
+    }
+    return v;
+  }
+  function unary(){
+    if (peek()==='-') { i++; return -unary(); }
+    if (peek()==='+') { i++; return unary(); }
+    return power();
+  }
+  function power(){
+    const b = postfix();
+    if (peek()==='^') { i++; return Math.pow(b, unary()); }
+    if (peek()==='rt') { i++; const y = unary(); return y < 0 && Math.abs(b%2)===1 ? -Math.pow(-y, 1/b) : Math.pow(y, 1/b); }
+    return b;
+  }
+  function fact(n){
+    if (n < 0 || Math.abs(n - Math.round(n)) > 1e-9 || n > 170) return NaN;
+    let r = 1; for (let k=2;k<=Math.round(n);k++) r *= k; return r;
+  }
+  function postfix(){
+    let v = primary();
+    for(;;){
+      if (peek()==='%') { i++; v /= 100; }
+      else if (peek()==='!') { i++; v = fact(v); }
+      else break;
+    }
+    return v;
+  }
+  function closeParen(){ if (peek()===')') i++; else if (peek()!==undefined) throw new Error('sulg'); }
+  function primary(){
+    const t = toks[i++];
+    if (t===undefined) throw new Error('lõpp');
+    if (isNum(t)) return parseFloat(t);
+    if (t==='pi') return Math.PI;
+    if (t==='euler') return Math.E;
+    if (t==='ans') return ans || 0;
+    if (t==='(') { const v = expr(); closeParen(); return v; }
+    if (FUNCS.test(t)) {
+      let a;
+      if (peek()==='(') { i++; a = expr(); closeParen(); } else a = unary();
+      switch(t){
+        case 'sin': return clean(Math.sin(a*D2R));
+        case 'cos': return clean(Math.cos(a*D2R));
+        case 'tan': { const c = Math.cos(a*D2R); if (Math.abs(c) < 1e-14) return NaN; return clean(Math.tan(a*D2R)); }
+        case 'asin': return Math.asin(a)/D2R;
+        case 'acos': return Math.acos(a)/D2R;
+        case 'atan': return Math.atan(a)/D2R;
+        case 'sqrt': return Math.sqrt(a);
+        case 'cbrt': return Math.cbrt(a);
+        case 'ln': return Math.log(a);
+        case 'log': return Math.log10(a);
+      }
+    }
+    throw new Error('ootamatu ' + t);
+  }
+  if (!toks.length) throw new Error('tühi');
+  const v = expr();
+  if (i < toks.length) throw new Error('liigne');
+  return v;
+}
+function parseVal(str){
+  if (str==null) return null;
+  str = String(str).trim().replace(/\s+/g,'');
+  if (!str) return null;
+  try { const v = evaluate(str, ANS); return isFinite(v) ? v : null; } catch(e){ return null; }
+}
+
+/* ===================== MATERJALID ===================== */
+/* Vaikimisi materjalid: [nimi, erikaal kg/m³, hind €/kg] */
+const DEF_MATS = [
+  ['Alumiinium', 2700, 8.00], ['POM', 1453, 10.00], ['PE', 950, 7.50], ['PMMA', 1200, null],
+  ['Süsinikplaat', 1550, 180.00], ['Teflon', 2600, 30.00], ['Trollitax', 1515, 14.00],
+  ['Vask', 8890, 8.50], ['Pronks', 8890, 13.00], ['Messing', 8600, 6.50],
+  ['Zellamiid valge', 1453, 33.00], ['Zellamiid must', 1453, 30.00],
+  ['Teras', 7800, 1.00], ['AISI 304', 7800, 5.50], ['AISI 316', 7800, 5.50],
+  ['Arne', 7800, 6.00], ['Impax', 7800, 6.00], ['Hardocs', 7800, null],
+  ['PEEK', 1320, 190.00], ['POM ESD', 1453, 33.00]
+];
+const defMats = () => DEF_MATS.map(([n, d, p]) => ({n, d, p}));
+let mats = store.get('mats', null) || defMats();
+const matSel = $('#mat'), densLbl = $('#densLbl');
+function saveMats(){ store.set('mats', mats); }
+function fillMatSel(){
+  const cur = +store.get('mat', 0);
+  matSel.innerHTML = '';
+  mats.forEach((m, i) => { const o = document.createElement('option'); o.value = i; o.textContent = m.n || '(nimetu)'; matSel.appendChild(o); });
+  matSel.value = Math.min(cur, mats.length - 1);
+}
+function curMat(){ return mats[+matSel.value] || mats[0]; }
+function density(){ const m = curMat(); return m && m.d > 0 ? m.d / 1000 : null; }   // g/cm³
+function updMat(){
+  const m = curMat();
+  densLbl.textContent = m ? `${m.d} kg/m³` + (m.p ? ` · ${m.p.toFixed(2)} €/kg` : '') : '';
+  store.set('mat', +matSel.value);
+  const wp = $('#wtPrice');
+  if (wp) wp.value = m && m.p ? m.p.toFixed(2) : '';
+  calcWeight();
+}
+matSel.addEventListener('change', updMat);
+
+function buildMatEditor(){
+  const box = $('#matList'); box.innerHTML = '';
+  mats.forEach((m, i) => {
+    const r = document.createElement('div'); r.className = 'medrow';
+    r.innerHTML = `<input class="ein" data-f="n"><input class="ein num" data-f="d" inputmode="decimal"><input class="ein num" data-f="p" inputmode="decimal" placeholder="–"><button class="key" title="Kustuta">✕</button>`;
+    const [n, d, p] = r.querySelectorAll('input');
+    n.value = m.n; d.value = m.d ?? ''; p.value = m.p != null ? m.p.toFixed(2) : '';
+    n.addEventListener('input', () => { m.n = n.value; saveMats(); const o = matSel.options[i]; if (o) o.textContent = m.n || '(nimetu)'; });
+    d.addEventListener('input', () => { const v = parseVal(d.value); m.d = v; saveMats(); if (i === +matSel.value) updMat(); });
+    p.addEventListener('input', () => { const v = parseVal(p.value); m.p = v ? v : null; saveMats(); if (i === +matSel.value) updMat(); });
+    r.querySelector('button').addEventListener('click', () => {
+      if (mats.length <= 1) return;
+      mats.splice(i, 1); saveMats();
+      if (+store.get('mat', 0) >= mats.length) store.set('mat', mats.length - 1);
+      fillMatSel(); buildMatEditor(); updMat();
+    });
+    box.appendChild(r);
+  });
+}
+$('#matAdd').addEventListener('click', () => {
+  mats.push({n:'Uus materjal', d:7800, p:null}); saveMats();
+  fillMatSel(); buildMatEditor();
+  const ins = $$('#matList .medrow'); const last = ins[ins.length-1].querySelector('input'); last.focus(); last.select();
+});
+let resetArmed = false;
+$('#matReset').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!resetArmed) { resetArmed = true; b.textContent = 'Kindel? Vajuta uuesti'; setTimeout(() => { resetArmed = false; b.textContent = 'Taasta vaikimisi'; }, 3000); return; }
+  resetArmed = false; b.textContent = 'Taasta vaikimisi';
+  mats = defMats(); saveMats(); fillMatSel(); buildMatEditor(); updMat();
+});
+fillMatSel();
+
+/* ===================== SAKID ===================== */
+$$('.tabs .key').forEach(b => b.addEventListener('click', () => showTab(b.dataset.t)));
+function showTab(t){
+  if (!$('#v-'+t)) t = 'calc';
+  $$('.tabs .key').forEach(x => x.classList.toggle('on', x.dataset.t===t));
+  $$('.view').forEach(v => v.classList.toggle('on', v.id==='v-'+t));
+  store.set('tab', t);
+  if (t==='calc') fitRes();
+}
+
+/* ===================== KALKULAATOR ===================== */
+/* [klahv, silt, SHIFT-klahv, SHIFT-silt, klass] */
+const FROWS = [
+  [['shift','SHIFT','','','shiftk yel'], ['tomm','″→mm','toin','mm→″','sm'], ['pi','<i class="s">π</i>','eul','<i class="s">e</i>',''],
+   ['mr','MR','mc','MC','mem'], ['ms','MS','','','mem'], ['mplus','M+','mminus','M−','mem']],
+  [['sin','sin','asin','sin<sup>-1</sup>',''], ['cos','cos','acos','cos<sup>-1</sup>',''], ['tan','tan','atan','tan<sup>-1</sup>',''],
+   ['ln','ln','exp','<i class="s">e<sup>x</sup></i>',''], ['log','log','p10','10<sup><i class="s">x</i></sup>',''], ['sqrt','√‾','cbrt','<sup>3</sup>√‾','']],
+  [['pow','<i class="s">y<sup>x</sup></i>','root','<i class="s"><sup>x</sup>√y</i>',''], ['sq','<i class="s">x</i><sup>2</sup>','cube','<i class="s">x</i><sup>3</sup>',''],
+   ['recip','1/<i class="s">x</i>','fact','<i class="s">n</i>!',''], ['%','%','dp','Δ%',''], ['(','(','',''], [')',')','','','']]
+];
+const NROWS = [
+  [['7','7'],['8','8'],['9','9'],['del','DEL','','','red'],['ac','AC','','','red']],
+  [['4','4'],['5','5'],['6','6'],['*','×','','','op'],['/','÷','','','op']],
+  [['1','1'],['2','2'],['3','3'],['+','+','','','op'],['-','−','','','op']],
+  [['0','0'],['.','·','','','op'],['neg','<span style="font-size:.62em">+/−</span>'],['ans','ANS','','','small2'],['=','=','','','eq']]
+];
+(function buildPad(){
+  const pad = $('#pad');
+  const mk = (row, cls) => {
+    const g = document.createElement('div'); g.className = cls;
+    row.forEach(([k, l, sk, sl, c]) => {
+      const w = document.createElement('div'); w.className = 'kw';
+      w.innerHTML = (cls==='frow' ? `<span class="sl"><span>${sl||''}</span></span>` : '') +
+        `<button class="key ${c||''}" data-k="${k}" data-s="${sk||''}"><span>${l}</span></button>`;
+      g.appendChild(w);
+    });
+    return g;
+  };
+  FROWS.forEach(r => pad.appendChild(mk(r, 'frow')));
+  const nbox = document.createElement('div'); nbox.style.cssText = 'flex:4.4;display:flex;flex-direction:column;gap:8px;min-height:0;padding-top:8px';
+  NROWS.forEach(r => { const g = mk(r, 'nrow'); g.style.flex = '1'; g.style.paddingTop = '0'; nbox.appendChild(g); });
+  pad.appendChild(nbox);
+  $$('#pad .key[data-k="ans"]').forEach(b => b.style.fontSize = '24px');
+})();
+
+let pieces = [];            // {i: sisemine, d: kuvatav}
+let ANS = store.get('ans', 0);
+let MEM = store.get('mem', 0);
+let shift = false;
+let justEval = false;
+let history = store.get('hist', []);
+const exprEl = $('#expr'), resEl = $('#res');
+
+const P = {
+  sin:{i:'sin(',d:'sin('}, cos:{i:'cos(',d:'cos('}, tan:{i:'tan(',d:'tan('},
+  asin:{i:'asin(',d:'sin⁻¹('}, acos:{i:'acos(',d:'cos⁻¹('}, atan:{i:'atan(',d:'tan⁻¹('},
+  ln:{i:'ln(',d:'ln('}, log:{i:'log(',d:'log('}, exp:{i:'euler^(',d:'e^('}, p10:{i:'10^(',d:'10^('},
+  sqrt:{i:'sqrt(',d:'√('}, cbrt:{i:'cbrt(',d:'³√('},
+  sq:{i:'^2',d:'²'}, cube:{i:'^3',d:'³'}, pow:{i:'^',d:'^'}, root:{i:'rt',d:'ˣ√'},
+  recip:{i:'^(-1)',d:'⁻¹'}, fact:{i:'!',d:'!'}, dp:{i:'dp',d:'Δ%'},
+  pi:{i:'pi',d:'π'}, eul:{i:'euler',d:'e'},
+  '(':{i:'(',d:'('}, ')':{i:')',d:')'}, '%':{i:'%',d:'%'},
+  '+':{i:'+',d:'+'}, '-':{i:'-',d:'−'}, '*':{i:'*',d:'×'}, '/':{i:'/',d:'÷'},
+  '.':{i:'.',d:'.'}, ans:{i:'ans',d:'Ans'}
+};
+const CONT = ['+','-','*','/','pow','sq','cube','%','dp','root','recip','fact'];   // jätkavad eelmisest tulemusest
+
+function setShift(on){ shift = on; document.body.classList.toggle('shift', on); $('#fS').classList.toggle('on', on); $('[data-k="shift"]').classList.toggle('dn', on); }
+function setMemFlag(){ $('#fM').classList.toggle('on', MEM !== 0); }
+
+function fitRes(){
+  const len = resEl.textContent.replace('.','').length || 1;
+  const w = resEl.clientWidth || 340;
+  resEl.style.fontSize = Math.max(18, Math.min(44, Math.floor(w / (len * 0.9)))) + 'px';
+}
+function showRes(txt, prev){
+  resEl.textContent = txt;
+  resEl.classList.toggle('prev', !!prev);
+  fitRes();
+}
+function lcdNum(v){
+  if (!isFinite(v)) return 'Error';
+  let s = fmt(v);
+  if (!s.includes('.') && !s.includes('e')) s += '.';
+  return s;
+}
+function render(final){
+  exprEl.textContent = pieces.map(p => p.d).join('');
+  if (final !== undefined) { showRes(final); return; }
+  const src = pieces.map(p => p.i).join('');
+  if (!src) { showRes('0.'); return; }
+  try { const v = evaluate(src, ANS); showRes(isFinite(v) ? lcdNum(v) : '', true); }
+  catch(e){ showRes('', true); }
+}
+function currentValue(){
+  const src = pieces.map(p => p.i).join('');
+  if (!src || justEval) return ANS;
+  return evaluate(src, ANS);
+}
+function pressKey(k){
+  if (k==='shift') { setShift(!shift); return; }
+  if (k==='ac') { pieces = []; justEval = false; render(); return; }
+  if (k==='del') { justEval = false; pieces.pop(); render(); return; }
+  if (k==='=') { doEval(); return; }
+  if (k==='tomm' || k==='toin') { doConv(k); return; }
+  if (['mr','mc','ms','mplus','mminus'].includes(k)) { doMem(k); return; }
+  if (k==='neg') { doNeg(); return; }
+  if (justEval) {
+    justEval = false;
+    pieces = CONT.includes(k) ? [{i:'ans',d:'Ans'}] : [];
+  }
+  if (/^\d$/.test(k)) pieces.push({i:k,d:k});
+  else if (P[k]) pieces.push(P[k]);
+  render();
+}
+function doNeg(){
+  if (justEval) { justEval = false; pieces = [{i:'-',d:'−',neg:1},{i:'ans',d:'Ans'}]; render(); return; }
+  let j = pieces.length;
+  while (j > 0 && /^[\d.]$/.test(pieces[j-1].i)) j--;
+  if (j === pieces.length && pieces.length && pieces[j-1].i==='ans') j--;
+  if (j > 0 && pieces[j-1].neg) pieces.splice(j-1, 1);
+  else pieces.splice(j, 0, {i:'-',d:'−',neg:1});
+  render();
+}
+function finish(label, v){
+  pushHist(label, v);
+  ANS = v; store.set('ans', ANS);
+  justEval = true;
+}
+function doEval(){
+  const src = pieces.map(p => p.i).join('');
+  if (!src) return;
+  try {
+    const v = evaluate(src, ANS);
+    if (!isFinite(v)) throw new Error('');
+    finish(pieces.map(p => p.d).join(''), v);
+    render(lcdNum(v));
+  } catch(e){ render('Error'); }
+}
+function doConv(k){
+  let v; try { v = currentValue(); } catch(e){ render('Error'); return; }
+  if (!isFinite(v)) { render('Error'); return; }
+  const r = k==='tomm' ? v*25.4 : v/25.4;
+  const label = k==='tomm' ? fmt(v)+'″ → mm' : fmt(v)+' mm → ″';
+  pieces = [{i:String(v), d:label}];
+  finish(label, r);
+  exprEl.textContent = label;
+  showRes(lcdNum(r));
+}
+function doMem(k){
+  if (k==='mr') { insertValue(MEM, 'M'); return; }
+  if (k==='mc') { MEM = 0; store.set('mem', MEM); setMemFlag(); return; }
+  let v;
+  try { v = currentValue(); } catch(e){ render('Error'); return; }
+  if (!isFinite(v)) return;
+  if (!justEval && pieces.length) { finish(pieces.map(p => p.d).join(''), v); render(lcdNum(v)); }
+  if (k==='ms') MEM = v; else if (k==='mplus') MEM += v; else MEM -= v;
+  store.set('mem', MEM); setMemFlag();
+}
+function pushHist(e, r){
+  history.unshift({e, r});
+  history = history.slice(0, 30);
+  store.set('hist', history);
+  drawHist();
+}
+function drawHist(){
+  const h = $('#hist');
+  h.innerHTML = '<div class="hhead"><b>Ajalugu</b><span>Sulge ✕</span></div>';
+  h.firstChild.addEventListener('click', () => toggleHist(false));
+  if (!history.length) { h.insertAdjacentHTML('beforeend', '<div class="empty">Ajalugu on tühi</div>'); return; }
+  history.forEach(it => {
+    const d = document.createElement('div');
+    d.innerHTML = '<span></span><span></span>';
+    d.children[0].textContent = it.e + ' =';
+    d.children[1].textContent = fmt(it.r);
+    d.addEventListener('click', () => { insertValue(it.r); toggleHist(false); });
+    h.appendChild(d);
+  });
+  const c = document.createElement('div');
+  c.className = 'empty'; c.textContent = 'Kustuta ajalugu';
+  c.addEventListener('click', () => { history = []; store.set('hist', history); drawHist(); });
+  h.appendChild(c);
+}
+function insertValue(v, label){
+  if (justEval || !pieces.length) { pieces = []; justEval = false; }
+  const s = parseFloat(v.toPrecision(12));
+  pieces.push({i: '(' + String(s) + ')', d: label || fmt(s)});
+  render();
+}
+$('#pad').addEventListener('click', e => {
+  const b = e.target.closest('.key'); if (!b) return;
+  let k = b.dataset.k;
+  if (shift && k!=='shift') { if (b.dataset.s) k = b.dataset.s; setShift(false); }
+  pressKey(k);
+});
+function toggleHist(on){
+  const h = $('#hist');
+  if (on === undefined) on = !h.classList.contains('on');
+  const lcd = $('.lcdbox');
+  h.style.setProperty('--histTop', (lcd.offsetTop + lcd.offsetHeight + 6) + 'px');
+  h.classList.toggle('on', on);
+  $('#hbtn').textContent = on ? 'ajalugu ▴' : 'ajalugu ▾';
+}
+$('#hbtn').addEventListener('click', e => { e.stopPropagation(); toggleHist(); });
+document.addEventListener('keydown', e => {
+  if (!$('#v-calc').classList.contains('on')) return;
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  const map = {'Enter':'=','=':'=','Backspace':'del','Escape':'ac',',':'.','.':'.','+':'+','-':'-','*':'*','/':'/','(':'(',')':')','^':'pow','%':'%','!':'fact'};
+  let k = /^\d$/.test(e.key) ? e.key : map[e.key];
+  if (k) { e.preventDefault(); pressKey(k); }
+});
+window.addEventListener('resize', fitRes);
+
+/* ===================== KOLMNURK ===================== */
+let triMode = 'right';
+let triOrder = [];
+const TF = {
+  a:{lbl:'a<small>kaatet</small>', u:'', side:0}, b:{lbl:'b<small>kaatet</small>', u:'', side:1}, c:{lbl:'c<small>hüpotenuus</small>', u:'', side:2},
+  A:{lbl:'α<small>nurk</small>', u:'°', ang:0}, B:{lbl:'β<small>nurk</small>', u:'°', ang:1}, C:{lbl:'γ<small>nurk</small>', u:'°', ang:2}
+};
+function triKeys(){ return triMode==='right' ? ['a','b','c','A','B'] : ['a','b','c','A','B','C']; }
+function triNeed(){ return triMode==='right' ? 2 : 3; }
+
+function buildTri(){
+  const f = $('#triFields'); f.innerHTML = '';
+  const gen = triMode==='gen';
+  triKeys().forEach(k => {
+    let lbl = TF[k].lbl;
+    if (gen && TF[k].side!=null) lbl = k + '<small>külg</small>';
+    const r = document.createElement('div'); r.className = 'row';
+    r.innerHTML = `<label>${lbl}</label><input class="lin" id="t_${k}" inputmode="decimal" autocomplete="off"><span class="u">${TF[k].u}</span><button class="key send" data-k="${k}">↗</button>`;
+    f.appendChild(r);
+  });
+  triKeys().forEach(k => {
+    const inp = $('#t_'+k);
+    inp.addEventListener('input', () => {
+      triOrder = triOrder.filter(x => x!==k);
+      if (inp.value.trim()!=='') triOrder.unshift(k);
+      triOrder = triOrder.slice(0, triNeed());
+      solveTriUI();
+    });
+    inp.addEventListener('focus', () => { if (inp.classList.contains('calc')) inp.select(); });
+  });
+  $$('#triFields .send').forEach(b => b.addEventListener('click', () => {
+    const v = parseVal($('#t_'+b.dataset.k).value);
+    if (v!=null) { insertValue(v); showTab('calc'); }
+  }));
+  $('#triTitle').textContent = triMode==='right' ? 'Täida 2 välja (vähemalt 1 külg)' : 'Täida 3 välja (vähemalt 1 külg)';
+  drawTriSvg(); setTriInfo(); solveTriUI();
+}
+
+function solveTriangle(s, g){
+  let note = '';
+  const sin = x => Math.sin(x*D2R), cos = x => Math.cos(x*D2R);
+  const names = ['α','β','γ'];
+  for (let it=0; it<12; it++){
+    let ch = false;
+    const ka = g.filter(x => x!=null).length;
+    if (ka===2) { const i = g.findIndex(x => x==null); g[i] = 180 - g.reduce((p,x) => p+(x||0), 0); ch = true; }
+    const ks = s.filter(x => x!=null).length;
+    if (ks===3) {
+      for (let i=0;i<3;i++) if (g[i]==null) {
+        const j=(i+1)%3, k=(i+2)%3;
+        const cv = (s[j]*s[j] + s[k]*s[k] - s[i]*s[i]) / (2*s[j]*s[k]);
+        if (cv < -1-1e-12 || cv > 1+1e-12) return {err:'Need küljed ei moodusta kolmnurka'};
+        g[i] = Math.acos(Math.max(-1, Math.min(1, cv)))/D2R; ch = true;
+      }
+    } else if (ks===2) {
+      const i = s.findIndex(x => x==null);
+      if (g[i]!=null) {
+        const j=(i+1)%3, k=(i+2)%3;
+        s[i] = Math.sqrt(Math.max(0, s[j]*s[j] + s[k]*s[k] - 2*s[j]*s[k]*cos(g[i]))); ch = true;
+      }
+    }
+    if (!ch) {
+      const p = [0,1,2].find(i => s[i]!=null && g[i]!=null);
+      if (p!=null) {
+        const ratio = s[p]/sin(g[p]);
+        for (let j=0;j<3;j++) if (g[j]!=null && s[j]==null) { s[j] = ratio*sin(g[j]); ch = true; }
+        if (!ch) for (let j=0;j<3;j++) if (s[j]!=null && g[j]==null) {
+          const sv = s[j]/ratio;
+          if (sv > 1+1e-12) return {err:'Sellise mõõtudega kolmnurka pole olemas'};
+          const ang = Math.asin(Math.min(1, sv))/D2R, alt = 180-ang;
+          if (s[j] > s[p] + 1e-12 && alt + g[p] < 180-1e-9 && Math.abs(alt-ang) > 1e-9)
+            note = `Kaks võimalikku lahendit: ${names[j]} = ${fmt(ang,3)}° või ${fmt(alt,3)}°. Näidatud on teravnurkne.`;
+          g[j] = ang; ch = true; break;
+        }
+      }
+    }
+    if (!ch) break;
+  }
+  if (s.some(x => x==null) || g.some(x => x==null)) return {err: s.every(x => x==null) ? 'Vaja on vähemalt üht külge' : 'Andmetest ei piisa'};
+  if (g.some(x => x <= 1e-9) || s.some(x => !(x > 0))) return {err:'Sellise mõõtudega kolmnurka pole olemas'};
+  return {s, g, note};
+}
+
+function solveTriUI(){
+  const keys = triKeys(), need = triNeed();
+  const msg = $('#triMsg'), out = $('#triOut');
+  keys.forEach(k => {
+    const inp = $('#t_'+k);
+    const given = triOrder.includes(k);
+    inp.classList.toggle('given', given);
+    inp.classList.toggle('calc', false);
+    if (!given) inp.value = '';
+  });
+  out.innerHTML = '';
+  msg.className = 'msg';
+  if (triOrder.length < need) { msg.textContent = `Sisestatud ${triOrder.length}/${need}`; drawTriSvg(); return; }
+  const s = [null,null,null], g = [null,null,null];
+  if (triMode==='right') g[2] = 90;
+  for (const k of triOrder) {
+    const v = parseVal($('#t_'+k).value);
+    if (v==null || v<=0) { msg.className='msg err'; msg.textContent = 'Kontrolli väärtust: ' + k; return; }
+    if (TF[k].side!=null) s[TF[k].side] = v;
+    else {
+      if (v >= (triMode==='right' ? 90 : 180)) { msg.className='msg err'; msg.textContent = triMode==='right' ? 'Teravnurk peab olema alla 90°' : 'Nurk peab olema alla 180°'; return; }
+      g[TF[k].ang] = v;
+    }
+  }
+  const r = solveTriangle(s, g);
+  if (r.err) { msg.className='msg err'; msg.textContent = r.err; return; }
+  keys.forEach(k => {
+    if (triOrder.includes(k)) return;
+    const inp = $('#t_'+k);
+    const v = TF[k].side!=null ? r.s[TF[k].side] : r.g[TF[k].ang];
+    inp.value = fmt(v, 4); inp.classList.add('calc');
+  });
+  if (r.note) { msg.className='msg note'; msg.textContent = r.note; } else msg.textContent = '';
+  const [a,b,c] = r.s;
+  const area = 0.5*a*b*Math.sin(r.g[2]*D2R);
+  let html = `<span>Pindala</span><span>${fmt(area,3)}<em>mm²</em></span><span>Ümbermõõt</span><span>${fmt(a+b+c,3)}</span>`;
+  if (triMode==='gen') html += `<span>Kõrgus c-le</span><span>${fmt(2*area/c,4)}</span>`;
+  else html += `<span>Tõus (a/b)</span><span>${fmt(a/b*100,3)}<em>%</em></span>`;
+  out.innerHTML = html;
+  drawTriSvg(r);
+}
+
+function drawTriSvg(r){
+  const svg = $('#triSvg');
+  const st = 'fill:rgba(141,181,150,.10);stroke:#ebc02a;stroke-width:2.2;stroke-linejoin:round';
+  const t = (x,y,s,c,it) => `<text x="${x}" y="${y}" fill="${c||'#f4f4f4'}" font-size="17" font-family="${it?"'Noto Serif',serif":"'Roboto Condensed',sans-serif"}" ${it?'font-style="italic"':''} text-anchor="middle">${s}</text>`;
+  if (triMode==='right') {
+    let Ax=40, Ay=128, Cx=250, Cy=128, Bx=250, By=22;
+    if (r) {
+      const [a,b] = r.s; const sc = Math.min(210/b, 106/a);
+      const w = b*sc, h = a*sc; Ax = 145 - w/2; Cx = 145 + w/2; Bx = Cx; By = Cy - h;
+    }
+    svg.innerHTML =
+      `<polygon points="${Ax},${Ay} ${Cx},${Cy} ${Bx},${By}" style="${st}"/>` +
+      `<polyline points="${Cx-12},${Cy} ${Cx-12},${Cy-12} ${Cx},${Cy-12}" style="fill:none;stroke:#bdbdbd;stroke-width:1.2"/>` +
+      t((Ax+Cx)/2, Cy+19, 'b','',1) + t(Cx+14, (Cy+By)/2+5, 'a','',1) + t((Ax+Bx)/2-10, (Ay+By)/2-6, 'c','',1) +
+      t(Ax+28, Ay-6, 'α', '#8d84ff', 1) + t(Bx-10, By+28, 'β', '#8d84ff', 1);
+  } else {
+    let A=[40,128], B=[260,128], C=[110,24];
+    if (r) {
+      const [a,b,c] = r.s, al = r.g[0]*D2R;
+      const cx = b*Math.cos(al), cy = b*Math.sin(al);
+      const minX = Math.min(0,cx), maxX = Math.max(c,cx);
+      const sc = Math.min(220/(maxX-minX), 104/cy);
+      const ox = 150 - (minX+maxX)/2*sc;
+      A = [ox, 128]; B = [ox + c*sc, 128]; C = [ox + cx*sc, 128 - cy*sc];
+    }
+    const mid = (p,q) => [(p[0]+q[0])/2, (p[1]+q[1])/2];
+    const cen = [(A[0]+B[0]+C[0])/3, (A[1]+B[1]+C[1])/3];
+    const off = (p, d) => { const vx = p[0]-cen[0], vy = p[1]-cen[1], l = Math.hypot(vx,vy)||1; return [p[0]+vx/l*d, p[1]+vy/l*d]; };
+    const inw = (p, d) => { const vx = cen[0]-p[0], vy = cen[1]-p[1], l = Math.hypot(vx,vy)||1; return [p[0]+vx/l*d, p[1]+vy/l*d+5]; };
+    const mc = off(mid(A,B),14), ma = off(mid(B,C),14), mb = off(mid(C,A),14);
+    const ia = inw(A,26), ib = inw(B,26), ic = inw(C,24);
+    svg.innerHTML =
+      `<polygon points="${A} ${B} ${C}" style="${st}"/>` +
+      t(mc[0], mc[1]+5, 'c','',1) + t(ma[0], ma[1]+5, 'a','',1) + t(mb[0], mb[1]+5, 'b','',1) +
+      t(ia[0], ia[1], 'α', '#8d84ff',1) + t(ib[0], ib[1], 'β', '#8d84ff',1) + t(ic[0], ic[1], 'γ', '#8d84ff',1);
+  }
+}
+function setTriInfo(){
+  $('#triInfo').innerHTML = triMode==='right' ? `
+    <b>Täisnurkne kolmnurk</b> (γ = 90°, c on pikim külg)<br>
+    <code>a² + b² = c²</code> – Pythagoras<br>
+    <code>tan α = a / b</code> · <code>sin α = a / c</code> · <code>cos α = b / c</code><br>
+    <code>α + β = 90°</code><br>
+    <span style="color:#bbb">Näide: puuduv paksus faasi järgi → b = faasi laius, α = nurk ⇒ a.</span>` : `
+    <b>Suvaline kolmnurk</b> (küljed vastasnurkade järgi: a ↔ α)<br>
+    <code>a / sin α = b / sin β = c / sin γ</code> – siinusteoreem<br>
+    <code>c² = a² + b² − 2ab·cos γ</code> – koosinusteoreem<br>
+    <code>α + β + γ = 180°</code><br>
+    <span style="color:#bbb">Kaks külge + nende vahel olev nurk annab alati ühe lahendi. Kaks külge + muu nurk võib anda kaks lahendit.</span>`;
+}
+$$('#triMode .key').forEach(b => b.addEventListener('click', () => {
+  triMode = b.dataset.m; triOrder = [];
+  $$('#triMode .key').forEach(x => x.classList.toggle('on', x===b));
+  buildTri();
+}));
+$('#triInfoBtn').addEventListener('click', () => $('#triInfo').classList.toggle('on'));
+$('#triClr').addEventListener('click', () => { triOrder = []; buildTri(); });
+
+/* ===================== KAAL ===================== */
+const SHAPES = {
+  plate:{n:'Plaat / latt', f:[['L','Pikkus'],['W','Laius'],['T','Paksus']], A:v=>v.W*v.T,
+    ic:'<rect x="3" y="8" width="24" height="9" fill="none" stroke="currentColor" stroke-width="2"/>'},
+  round:{n:'Ümarvarras', f:[['D','Ø'],['L','Pikkus']], A:v=>Math.PI*v.D*v.D/4,
+    ic:'<circle cx="15" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>'},
+  tube:{n:'Toru', f:[['D','Välis Ø'],['S','Sein'],['L','Pikkus']], A:v=>{const d=v.D-2*v.S; if(d<0) return NaN; return Math.PI/4*(v.D*v.D-d*d);},
+    ic:'<circle cx="15" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/>'},
+  hex:{n:'Kuuskant', f:[['SW','Võtmemõõt'],['L','Pikkus']], A:v=>Math.sqrt(3)/2*v.SW*v.SW,
+    ic:'<polygon points="10,3 20,3 25,12 20,21 10,21 5,12" fill="none" stroke="currentColor" stroke-width="2"/>'},
+  angle:{n:'Nurkprofiil', f:[['A','Haar a'],['B','Haar b'],['S','Paksus'],['L','Pikkus']], A:v=>{ if(v.S>Math.min(v.A,v.B)) return NaN; return v.S*(v.A+v.B-v.S);},
+    ic:'<polyline points="7,3 7,21 25,21" fill="none" stroke="currentColor" stroke-width="3"/>'},
+  rect:{n:'Kantoru', f:[['A','Külg a'],['B','Külg b'],['S','Sein'],['L','Pikkus']], A:v=>{const i=(v.A-2*v.S), j=(v.B-2*v.S); if(i<0||j<0) return NaN; return v.A*v.B - i*j;},
+    ic:'<rect x="5" y="4" width="20" height="16" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="1.5"/>'}
+};
+let shape = store.get('shape', 'plate');
+let wtVals = store.get('wtVals', {});
+function buildShapes(){
+  const box = $('#shapes'); box.innerHTML = '';
+  Object.entries(SHAPES).forEach(([k, s]) => {
+    const b = document.createElement('button');
+    b.className = 'key' + (k===shape ? ' on' : '');
+    b.innerHTML = `<svg viewBox="0 0 30 24">${s.ic}</svg>${s.n}`;
+    b.addEventListener('click', () => { shape = k; store.set('shape', k); buildShapes(); });
+    box.appendChild(b);
+  });
+  const f = $('#wtFields'); f.innerHTML = '';
+  SHAPES[shape].f.forEach(([k, n]) => {
+    const r = document.createElement('div'); r.className = 'row';
+    r.innerHTML = `<label>${n}</label><input class="lin" id="w_${k}" inputmode="decimal" autocomplete="off"><span class="u">mm</span>`;
+    f.appendChild(r);
+    const inp = r.querySelector('input');
+    inp.value = wtVals[k] || '';
+    inp.addEventListener('input', () => { wtVals[k] = inp.value; store.set('wtVals', wtVals); calcWeight(); });
+  });
+  calcWeight();
+}
+function calcWeight(){
+  const out = $('#wtOut'); if (!out) return;
+  const s = SHAPES[shape], rho = density();
+  const m = curMat();
+  $('#wtMat').textContent = rho ? `${m.n} · ${m.d} kg/m³ (materjali vali ülevalt)` : 'Materjalil puudub erikaal – lisa see allpool';
+  const pIn = parseVal($('#wtPrice').value);
+  const differs = pIn != null && pIn > 0 && Math.abs(pIn - (m.p || 0)) > 1e-9;
+  $('#wtSaveRow').style.display = differs ? '' : 'none';
+  $('#wtPriceHint').textContent = m.p ? `vaikimisi ${m.p.toFixed(2)}` : 'vaikimisi puudub';
+  const v = {}; let ok = true;
+  s.f.forEach(([k]) => { const x = parseVal($('#w_'+k)?.value); if (x==null || x<=0) ok = false; v[k] = x; });
+  const qty = parseVal($('#wtQty').value) || 1;
+  const price = parseVal($('#wtPrice').value);
+  if (!ok || !rho) { out.innerHTML = '<span>Kaal</span><span class="big">-</span>'; return; }
+  const area = s.A(v);
+  if (!isFinite(area) || area<=0) { out.innerHTML = '<span>Viga</span><span>Kontrolli mõõte</span>'; return; }
+  const vol = area * v.L / 1000;
+  const kg = vol * rho / 1000;
+  const kgm = area * rho / 1000;
+  let h = `<span>Kaal 1 tk</span><span class="big">${fmt(kg,3)}<em>kg</em></span>`;
+  if (qty !== 1) h += `<span>Kokku ${fmt(qty)} tk</span><span class="big">${fmt(kg*qty,3)}<em>kg</em></span>`;
+  h += `<span>Jooksev mass</span><span>${fmt(kgm,3)}<em>kg/m</em></span>`;
+  h += `<span>Maht 1 tk</span><span>${fmt(vol,2)}<em>cm³</em></span>`;
+  h += `<span>Ristlõige</span><span>${fmt(area,2)}<em>mm²</em></span>`;
+  if (price) {
+    if (qty !== 1) h += `<span>Hind 1 tk</span><span>${money(kg*price)}<em>€</em></span>`;
+    h += `<span>Hind${qty !== 1 ? ' kokku' : ''}</span><span class="big">${money(kg*qty*price)}<em>€</em></span>`;
+  }
+  out.innerHTML = h;
+}
+(function(){
+  const q = $('#wtQty'); const sv = store.get('wtQty', null); if (sv!=null) q.value = sv;
+  q.addEventListener('input', () => { store.set('wtQty', q.value); calcWeight(); });
+  $('#wtPrice').addEventListener('input', calcWeight);
+  $('#wtSave').addEventListener('click', () => {
+    const v = parseVal($('#wtPrice').value); if (!v) return;
+    curMat().p = v; saveMats(); buildMatEditor(); updMat();
+  });
+})();
+
+/* ===================== TOLLID ===================== */
+let den = 64;
+const gcd = (a,b) => b ? gcd(b, a%b) : a;
+function toFrac(inch, d){
+  const neg = inch < 0; inch = Math.abs(inch);
+  let whole = Math.floor(inch), n = Math.round((inch - whole) * d);
+  if (n === d) { whole++; n = 0; }
+  let s;
+  if (n === 0) s = String(whole);
+  else { const g = gcd(n, d); s = (whole ? whole + ' ' : '') + (n/g) + '/' + (d/g); }
+  return {s: (neg ? '-' : '') + s, val: (neg?-1:1) * (whole + n/d)};
+}
+function parseFrac(str){
+  str = str.trim().replace(/″|"|in/g,'').replace(',', '.');
+  if (!str) return null;
+  let m = str.match(/^(-?\d+)\s*[- ]\s*(\d+)\s*\/\s*(\d+)$/);
+  if (m) { const w = +m[1]; return (w<0?-1:1) * (Math.abs(w) + (+m[2])/(+m[3])); }
+  m = str.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+  if (m) return (+m[1])/(+m[2]);
+  return parseVal(str);
+}
+const inMm = $('#inMm'), inIn = $('#inIn'), inFr = $('#inFr'), inMsg = $('#inMsg');
+function inchFrom(src){
+  let inch = null;
+  if (src==='mm') { const v = parseVal(inMm.value); if (v!=null) inch = v/25.4; }
+  else if (src==='in') inch = parseVal(inIn.value);
+  else inch = parseFrac(inFr.value);
+  if (inch==null) { inMsg.textContent = ''; if (src!=='mm') inMm.value=''; if (src!=='in') inIn.value=''; if (src!=='fr') inFr.value=''; return; }
+  if (src!=='mm') inMm.value = fmt(inch*25.4, 4);
+  if (src!=='in') inIn.value = fmt(inch, 5);
+  const f = toFrac(inch, den);
+  if (src!=='fr') inFr.value = f.s;
+  const dev = (f.val - inch) * 25.4;
+  inMsg.className = 'msg note';
+  inMsg.textContent = Math.abs(dev) < 1e-6 ? `Täpselt ${f.s}″` : `Lähim 1/${den}: ${f.s}″ = ${fmt(f.val*25.4,3)} mm (${dev>0?'+':''}${fmt(dev,3)} mm)`;
+  highlightRow(inch);
+}
+let lastSrc = 'mm';
+inMm.addEventListener('input', () => { lastSrc='mm'; inchFrom('mm'); });
+inIn.addEventListener('input', () => { lastSrc='in'; inchFrom('in'); });
+inFr.addEventListener('input', () => { lastSrc='fr'; inchFrom('fr'); });
+$$('#denSeg .key').forEach(b => b.addEventListener('click', () => {
+  den = +b.dataset.d; $$('#denSeg .key').forEach(x => x.classList.toggle('on', x===b));
+  inchFrom(lastSrc==='fr' ? 'in' : lastSrc);
+}));
+$$('#v-inch .send').forEach(b => b.addEventListener('click', () => {
+  const v = parseVal($('#'+b.dataset.send).value);
+  if (v!=null) { insertValue(v); showTab('calc'); }
+}));
+(function buildTable(){
+  let h = '<tr><th>tolli</th><th>kümnend</th><th>mm</th></tr>';
+  for (let n=1; n<=16; n++) {
+    const f = toFrac(n/16, 16).s;
+    h += `<tr data-v="${n/16}"><td>${f}″</td><td>${fmt(n/16,4)}</td><td>${fmt(n/16*25.4,3)}</td></tr>`;
+  }
+  $('#inTbl').innerHTML = h;
+  $$('#inTbl tr[data-v]').forEach(tr => tr.addEventListener('click', () => {
+    inIn.value = fmt(+tr.dataset.v, 5); lastSrc='in'; inchFrom('in');
+  }));
+})();
+function highlightRow(inch){
+  $$('#inTbl tr[data-v]').forEach(tr => tr.classList.toggle('hl', Math.abs(+tr.dataset.v - inch) < 1e-9));
+}
+
+/* ===================== FINANTS ===================== */
+/* Tööriist: f = lahendatavad väljad (täida `need` tükki, ülejäänud arvutatakse),
+   x = lisaväljad (alati sisestus), out = tulemused [silt, väärtus, ühik, suur?] */
+const has = v => v != null;
+const FIN = {
+  rist:{ b:'A:B', n:'Ristvalem', title:'Ristvalem (võrdekujuline)',
+    formula:'<b>A</b> : <b>B</b> = <b>C</b> : <b>X</b> &nbsp;→&nbsp; X = B · C / A',
+    info:'Täida ükskõik millised 3 välja, neljas arvutatakse.<br>Näide: 3 kg maksab 12 € → 5 kg = ? &nbsp;(A=3, B=12, C=5).<br>Toimib ka valuutakursi, tootlikkuse, kulu ühiku kohta jms puhul.',
+    need:3, f:[['A','A'],['B','B'],['C','C'],['X','X']],
+    solve(v){
+      if (!has(v.X)) { if (!v.A) return {err:'A ei tohi olla 0'}; v.X = v.B*v.C/v.A; }
+      else if (!has(v.A)) { if (!v.X) return {err:'X ei tohi olla 0'}; v.A = v.B*v.C/v.X; }
+      else if (!has(v.B)) { if (!v.C) return {err:'C ei tohi olla 0'}; v.B = v.A*v.X/v.C; }
+      else if (!has(v.C)) { if (!v.B) return {err:'B ei tohi olla 0'}; v.C = v.A*v.X/v.B; }
+      return v;
+    }, out:() => [] },
+  div:{ b:'Div %', n:'Dividend', title:'Dividenditootlus',
+    formula:'tootlus % = dividend aastas / hind × 100',
+    info:'Täida 2 välja kolmest (hind, dividend, tootlus), kolmas arvutatakse. Dividend = aastane dividend aktsia kohta (kvartaalne × 4).<br>Lisaväljad: aktsiate arv → aastane tulu; maks % → netotulu; sihttulu → mitu aktsiat/kui suur investeering on vaja.',
+    need:2, f:[['P','Aktsia hind','€'],['D','Dividend<small>aastas / aktsia</small>','€'],['Y','Tootlus','%']],
+    x:[['N','Aktsiate arv','tk'],['T','Maks<small>kinnipeetav</small>','%'],['G','Sihttulu<small>neto aastas</small>','€']],
+    solve(v){
+      if (!has(v.Y)) v.Y = v.D/v.P*100;
+      else if (!has(v.D)) v.D = v.Y*v.P/100;
+      else if (!has(v.P)) { if (!v.Y) return {err:'Tootlus ei tohi olla 0'}; v.P = v.D/(v.Y/100); }
+      return v;
+    },
+    out(v, x){
+      const r = []; const k = 1 - (x.T||0)/100;
+      if (x.N) {
+        r.push(['Investeering', money(v.P*x.N), '€']);
+        r.push(['Dividend aastas', money(v.D*x.N), '€', 1]);
+        if (x.T) r.push(['Neto aastas', money(v.D*x.N*k), '€', 1]);
+        r.push(['Kuus keskmiselt' + (x.T?' (neto)':''), money(v.D*x.N*k/12), '€']);
+      }
+      if (x.G && v.D > 0) {
+        const n = Math.ceil(x.G / (v.D*k));
+        r.push(['Sihttuluks vaja', fmt(n), 'tk']);
+        r.push(['… ehk investeering', money(n*v.P), '€', 1]);
+      }
+      if (x.T && !x.N) r.push(['Neto tootlus', fmt(v.Y*k, 3), '%']);
+      return r;
+    } },
+  muut:{ b:'Δ%', n:'Muutus', title:'Protsendimuutus / allahindlus',
+    formula:'uus = vana × (1 + muutus % / 100)',
+    info:'Täida 2 välja kolmest. Allahindluse või languse korral sisesta muutus miinusega, nt −15.<br>Näide: hind 80 €, muutus −25 % → uus 60 €.',
+    need:2, f:[['V','Vana väärtus'],['U','Uus väärtus'],['P','Muutus','%']],
+    solve(v){
+      if (!has(v.U)) v.U = v.V*(1+v.P/100);
+      else if (!has(v.V)) { if (v.P===-100) return {err:'Muutus −100 % ei sobi'}; v.V = v.U/(1+v.P/100); }
+      else if (!has(v.P)) { if (!v.V) return {err:'Vana väärtus ei tohi olla 0'}; v.P = (v.U-v.V)/v.V*100; }
+      return v;
+    },
+    out:(v) => [['Vahe', fmt(v.U-v.V, 4), '', 1], ['Uus / vana', fmt(v.U/v.V, 5), '×']] },
+  km:{ b:'KM', n:'Käibemaks', title:'Käibemaks',
+    formula:'bruto = neto × (1 + KM % / 100)',
+    info:'Täida neto või bruto, teine arvutatakse. KM määr on vaikimisi 24 % (Eesti alates 1.07.2025), muuda vajadusel.',
+    need:1, f:[['N','Neto<small>ilma KM-ta</small>','€'],['B','Bruto<small>KM-ga</small>','€']],
+    x:[['R','KM määr','%', '24']],
+    solve(v, x){
+      const r = has(x.R) ? x.R : 24;
+      if (!has(v.B)) v.B = v.N*(1+r/100); else v.N = v.B/(1+r/100);
+      return v;
+    },
+    out:(v) => [['Käibemaks', money(v.B-v.N), '€', 1]] },
+  marg:{ b:'Marg.', n:'Marginaal', title:'Marginaal ja juurdehindlus',
+    formula:'marginaal = kasum / müügihind · juurdehindlus = kasum / omahind',
+    info:'Täida 2 välja (vähemalt omahind või müügihind).<br>Näide: omahind 60 €, soovid 40 % marginaali → müügihind 100 € (juurdehindlus 66,7 %).<br>Marginaal ja juurdehindlus aetakse tihti segi: 50 % juurdehindlus on vaid 33 % marginaal.',
+    need:2, f:[['O','Omahind','€'],['M','Müügihind','€'],['G','Marginaal','%'],['J','Juurdehindlus','%']],
+    solve(v){
+      if (has(v.O) && has(v.M)) {}
+      else if (has(v.O) && has(v.G)) { if (v.G>=100) return {err:'Marginaal peab olema alla 100 %'}; v.M = v.O/(1-v.G/100); }
+      else if (has(v.O) && has(v.J)) v.M = v.O*(1+v.J/100);
+      else if (has(v.M) && has(v.G)) v.O = v.M*(1-v.G/100);
+      else if (has(v.M) && has(v.J)) v.O = v.M/(1+v.J/100);
+      else return {err:'Vaja on omahinda või müügihinda'};
+      if (!v.M || !v.O) return {err:'Hind ei tohi olla 0'};
+      v.G = (v.M-v.O)/v.M*100; v.J = (v.M-v.O)/v.O*100;
+      return v;
+    },
+    out:(v) => [['Kasum', money(v.M-v.O), '€', 1]] },
+  saast:{ b:'Liitint.', n:'Säästmine', title:'Säästmine / liitintress',
+    formula:'igakuine sissemakse + aastane tootlus, kuine liitmine',
+    info:'Arvutab, kuhu jõuab algsumma koos igakuise sissemaksega antud aastase tootlusega (liitintress kord kuus). 72 reegel: raha kahekordistub ligikaudu 72 / tootlus % aastaga.<br>Tulemus on nominaalne, ilma inflatsiooni ja maksudeta.',
+    need:0, f:[], x:[['S','Algsumma','€'],['K','Igakuine<small>sissemakse</small>','€'],['R','Tootlus<small>aastas</small>','%'],['Y','Periood','a']],
+    out(v, x){
+      const S = x.S||0, K = x.K||0, R = x.R||0, Y = x.Y;
+      if (!Y || (!S && !K)) return null;
+      const r = R/1200, n = Math.round(Y*12);
+      const g = Math.pow(1+r, n);
+      const fv = r ? S*g + K*(g-1)/r : S + K*n;
+      const paid = S + K*n;
+      const res = [['Lõppsumma', money(fv), '€', 1], ['Sisse makstud', money(paid), '€'], ['Tootlus kokku', money(fv-paid), '€']];
+      if (R > 0) res.push(['Kahekordistub (72 reegel)', fmt(72/R, 3), 'a']);
+      return res;
+    } },
+  laen:{ b:'Laen', n:'Laen', title:'Laenumakse (annuiteet)',
+    formula:'kuumakse = S · i / (1 − (1 + i)^−n), i = intress / 12',
+    info:'Võrdsete kuumaksetega (annuiteet) laen. Lepingutasud ja muutuv intress ei ole arvestatud.',
+    need:0, f:[], x:[['S','Laenusumma','€'],['R','Intress<small>aastas</small>','%'],['Y','Periood','a']],
+    out(v, x){
+      const S = x.S, R = x.R||0, Y = x.Y;
+      if (!S || !Y) return null;
+      const i = R/1200, n = Math.round(Y*12);
+      const pay = i ? S*i/(1-Math.pow(1+i,-n)) : S/n;
+      return [['Kuumakse', money(pay), '€', 1], ['Makseid', fmt(n), 'tk'], ['Kokku tagasi', money(pay*n), '€'], ['Intress kokku', money(pay*n-S), '€']];
+    } },
+  cagr:{ b:'CAGR', n:'Aastakasv', title:'Keskmine aastane kasv (CAGR)',
+    formula:'kasv % = (lõpp / algus)^(1 / aastad) − 1',
+    info:'Täida 3 välja neljast. Sobib portfelli, aktsia või käibe keskmise aastase kasvu leidmiseks — või vastupidi: kui kaua võtab sihini jõudmine.',
+    need:3, f:[['A','Algväärtus'],['L','Lõppväärtus'],['Y','Aastaid','a'],['C','Kasv aastas','%']],
+    solve(v){
+      if (!has(v.C)) { if (v.A<=0 || v.L<=0 || !v.Y) return {err:'Väärtused peavad olema positiivsed'}; v.C = (Math.pow(v.L/v.A, 1/v.Y)-1)*100; }
+      else if (!has(v.L)) v.L = v.A*Math.pow(1+v.C/100, v.Y);
+      else if (!has(v.A)) v.A = v.L/Math.pow(1+v.C/100, v.Y);
+      else { if (v.C<=-100 || !v.C || v.L/v.A<=0) return {err:'Neist andmetest aega leida ei saa'}; v.Y = Math.log(v.L/v.A)/Math.log(1+v.C/100); }
+      return v;
+    },
+    out:(v) => [['Kogumuutus', fmt((v.L/v.A-1)*100, 4), '%', 1]] }
+};
+let finTool = store.get('fin', 'rist');
+if (!FIN[finTool]) finTool = 'rist';
+let finState = store.get('finState', {});
+function fst(){ return finState[finTool] || (finState[finTool] = {order:[], vals:{}}); }
+function saveFin(){ store.set('finState', finState); }
+
+function buildFinTools(){
+  const box = $('#ftools'); box.innerHTML = '';
+  Object.entries(FIN).forEach(([k, t]) => {
+    const b = document.createElement('button');
+    b.className = 'key' + (k===finTool ? ' on' : '');
+    b.innerHTML = `<b>${t.b}</b>${t.n}`;
+    b.addEventListener('click', () => { finTool = k; store.set('fin', k); buildFinTools(); buildFin(); });
+    box.appendChild(b);
+  });
+}
+function buildFin(){
+  const t = FIN[finTool], st = fst();
+  $('#finTitle').textContent = t.title;
+  $('#finInfo').innerHTML = t.info;
+  $('#finFormula').innerHTML = t.formula;
+  const box = $('#finFields'); box.innerHTML = '';
+  const addRow = (k, l, u, ph, kind) => {
+    const r = document.createElement('div'); r.className = 'row';
+    r.innerHTML = `<label>${l}</label><input class="lin" id="f_${k}" inputmode="decimal" autocomplete="off" placeholder="${ph||''}"><span class="u">${u||''}</span>`;
+    box.appendChild(r);
+    const inp = r.querySelector('input');
+    inp.dataset.kind = kind;
+    if (kind==='x') inp.value = st.vals[k] ?? '';
+    else if (st.order.includes(k)) inp.value = st.vals[k] ?? '';
+    inp.addEventListener('input', () => {
+      st.vals[k] = inp.value;
+      if (kind==='f') {
+        st.order = st.order.filter(x => x!==k);
+        if (inp.value.trim()!=='') st.order.unshift(k);
+        st.order = st.order.slice(0, t.need);
+      }
+      saveFin(); calcFin();
+    });
+    inp.addEventListener('focus', () => { if (inp.classList.contains('calc')) inp.select(); });
+  };
+  t.f.forEach(([k,l,u]) => addRow(k, l, u, '', 'f'));
+  if (t.x && t.f.length) { const hr = document.createElement('div'); hr.className = 'small'; hr.style.margin = '10px 0 0'; hr.textContent = 'Lisaks (valikuline):'; box.appendChild(hr); }
+  (t.x||[]).forEach(([k,l,u,def]) => addRow(k, l, u, def ? def : (t.f.length ? 'valikuline' : ''), 'x'));
+  calcFin();
+}
+function calcFin(){
+  const t = FIN[finTool], st = fst();
+  const msg = $('#finMsg'), out = $('#finOut');
+  msg.className = 'msg'; msg.textContent = ''; out.innerHTML = '';
+  const v = {}, x = {};
+  t.f.forEach(([k]) => {
+    const inp = $('#f_'+k); const given = st.order.includes(k);
+    inp.classList.toggle('given', given); inp.classList.remove('calc');
+    if (!given) inp.value = '';
+    v[k] = null;
+  });
+  (t.x||[]).forEach(([k,,,def]) => { const val = parseVal($('#f_'+k).value); x[k] = val!=null ? val : (def!=null ? +def : null); });
+  let solved = v;
+  if (t.need) {
+    if (st.order.length < t.need) { msg.textContent = `Sisestatud ${st.order.length}/${t.need}`; return; }
+    for (const k of st.order) {
+      const val = parseVal($('#f_'+k).value);
+      if (val==null) { msg.className = 'msg err'; msg.textContent = 'Kontrolli väärtust'; return; }
+      v[k] = val;
+    }
+    solved = t.solve({...v}, x);
+    if (solved.err) { msg.className = 'msg err'; msg.textContent = solved.err; return; }
+    if (t.f.some(([k]) => !isFinite(solved[k]))) { msg.className = 'msg err'; msg.textContent = 'Neist andmetest lahendit ei saa'; return; }
+    t.f.forEach(([k,,u]) => {
+      if (st.order.includes(k)) return;
+      const inp = $('#f_'+k);
+      inp.value = u==='€' ? solved[k].toFixed(2) : fmt(solved[k], 4);
+      inp.classList.add('calc');
+    });
+  }
+  const rows = t.out(solved, x);
+  if (rows === null) { msg.textContent = 'Täida väljad'; return; }
+  rows.forEach(([l, val, u, big]) => {
+    const a = document.createElement('span'); a.textContent = l;
+    const b = document.createElement('span'); b.className = 'tap' + (big ? ' big' : '');
+    b.innerHTML = `${val}<em>${u||''}</em>`;
+    b.addEventListener('click', () => { const n = parseFloat(String(val).replace(/\s/g,'')); if (isFinite(n)) { insertValue(n); showTab('calc'); } });
+    out.append(a, b);
+  });
+}
+$('#finInfoBtn').addEventListener('click', () => $('#finInfo').classList.toggle('on'));
+$('#finClr').addEventListener('click', () => { finState[finTool] = {order:[], vals:{}}; saveFin(); buildFin(); });
+
+/* ===================== START ===================== */
+buildShapes();
+buildMatEditor();
+updMat();
+buildTri();
+buildFinTools();
+buildFin();
+drawHist();
+setMemFlag();
+render();
+showTab(store.get('tab', 'calc'));
+if (document.fonts) document.fonts.ready.then(fitRes);
+
+/* ===================== ÄPP (PWA) ===================== */
+if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+</script>
+</body>
+</html>
