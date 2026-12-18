@@ -1,6 +1,6 @@
 // Töökoja kalkulaator – service worker (töötab ka ilma internetita)
 // Uue versiooni avaldamisel muuda VERSION numbrit, siis telefonid laevad uue.
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'kalk-' + VERSION;
 const CORE = [
   './',
