@@ -50,6 +50,7 @@ sup{font-size:.58em;line-height:0}
 .top .dens{white-space:nowrap;color:var(--mut)}
 .top input{width:64px;background:var(--lcd);border:2px solid #3a3a3a;color:var(--lcdtxt);border-radius:4px;padding:2px 5px;font-size:13px}
 .top .sp{flex:1}
+.top .ver{font-family:var(--cond);font-size:12px;color:#9a9a9a;padding:4px 6px;border:1px solid #666;border-radius:6px}
 
 /* sakid */
 .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:4px 8px 8px}
@@ -125,10 +126,14 @@ body.shift .sl{text-shadow:0 0 6px rgba(235,192,42,.55)}
 svg.tri{width:100%;height:auto;display:block;margin:2px 0 4px}
 .clr{height:34px;padding:0 14px;font-family:var(--cond);font-size:14px;color:var(--mut)}
 .out{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:15px;align-items:baseline}
-.out span:nth-child(odd){color:var(--mut);font-family:var(--cond)}
-.out span:nth-child(even){text-align:right;font-family:'DSEG7',var(--cond);color:var(--txt);font-size:17px}
+.out > span:nth-child(odd){color:var(--mut);font-family:var(--cond)}
+.out > span:nth-child(even){text-align:right;font-family:'DSEG7',var(--cond);color:var(--txt);font-size:17px}
 .out span.big{color:var(--acc);font-size:24px}
 .out span.tap{cursor:pointer}
+.mny{white-space:nowrap}
+.mny .g{margin-left:.32em}
+.mny .c{font-size:.64em;margin-left:.14em}
+.mny .neg{margin-right:.08em}
 .out em{font-style:normal;font-family:var(--cond);font-size:13px;color:var(--mut);margin-left:4px}
 .shapes,.ftools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
 .ftools{grid-template-columns:repeat(4,1fr)}
@@ -199,6 +204,7 @@ tr.hl td{background:#6a5d22}
   <select id="mat" aria-label="Materjal"></select>
   <span class="dens" id="densLbl"></span>
   <span class="sp"></span>
+  <button class="ver" id="verBtn" data-v="v7" title="Kontrolli uuendust">v7</button>
 </div>
 
 <div class="tabs">
@@ -359,6 +365,13 @@ function money(x){
   if (x==null || !isFinite(x)) return '–';
   const neg = x < 0; const s = Math.abs(x).toFixed(2).split('.');
   return (neg?'-':'') + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + '.' + s[1];
+}
+/* raha kuvamine: tuhandete grupid vahega, sendid väiksemalt */
+function moneyHTML(str){
+  const m = String(str).match(/^(-?)([\d ]+)\.(\d{2})$/);
+  if (!m) return str;
+  const groups = m[2].trim().split(' ');
+  return `<span class="mny">${m[1] ? '<span class="neg">-</span>' : ''}${groups.map((g, i) => `<span class="${i ? 'g' : ''}">${g}</span>`).join('')}<span class="c">.${m[3]}</span></span>`;
 }
 
 /* ---------- avaldise parser (nurgad kraadides) ---------- */
@@ -987,8 +1000,8 @@ function calcWeight(){
   h += `<span>Maht 1 tk</span><span>${fmt(vol,2)}<em>cm³</em></span>`;
   h += `<span>Ristlõige</span><span>${fmt(area,2)}<em>mm²</em></span>`;
   if (price) {
-    if (qty !== 1) h += `<span>Hind 1 tk</span><span>${money(kg*price)}<em>€</em></span>`;
-    h += `<span>Hind${qty !== 1 ? ' kokku' : ''}</span><span class="big">${money(kg*qty*price)}<em>€</em></span>`;
+    if (qty !== 1) h += `<span>Hind 1 tk</span><span>${moneyHTML(money(kg*price))}<em>€</em></span>`;
+    h += `<span>Hind${qty !== 1 ? ' kokku' : ''}</span><span class="big">${moneyHTML(money(kg*qty*price))}<em>€</em></span>`;
   }
   out.innerHTML = h;
 }
@@ -1125,6 +1138,11 @@ if (navigator.onLine !== false && location.protocol.startsWith('http') && Date.n
   FX.fetch(false).then(ok => { if (!ok) return; try { FX.drawRates({calc(){ finTab.refresh(); }}); finTab.refresh(); } catch(e){} });
 }
 
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && location.protocol.startsWith('http') && Date.now() - (FX.d.fetched || 0) > 6*3600*1000)
+    FX.fetch(false).then(ok => { if (ok) try { FX.drawRates({calc(){ finTab.refresh(); }}); finTab.refresh(); } catch(e){} });
+});
+
 /* Tööriist: f = lahendatavad väljad (täida `need` tükki, ülejäänud arvutatakse),
    x = lisaväljad (alati sisestus), out = tulemused [silt, väärtus, ühik, suur?] */
 const has = v => v != null;
@@ -1218,12 +1236,12 @@ const FIN = {
       if (r == null) { res.innerHTML = '<span class="big">-</span><small>kurss puudub</small>'; return []; }
       const val = amt * r * (1 - fee/100);
       const nd = Math.abs(val) >= 1000 ? 2 : Math.abs(val) >= 1 ? 2 : 4;
-      res.innerHTML = `<span class="big">${val.toFixed(nd)}</span><small>${fmt(amt)} ${from} = … ${to}${fee ? ` (−${fmt(fee)} % tasu)` : ''}</small>`;
+      res.innerHTML = `<span class="big">${nd === 2 ? moneyHTML(money(val)) : val.toFixed(nd)}</span><small>${fmt(amt)} ${from} = … ${to}${fee ? ` (−${fmt(fee)} % tasu)` : ''}</small>`;
       const rows = [['Kurss', `1 ${from} = ${fmt(r, 6)} ${to}`, '', 0, 'txt'], ['Pöördkurss', `1 ${to} = ${fmt(1/r, 6)} ${from}`, '', 0, 'txt']];
-      if (fee) rows.push(['Tasu', (amt*r*fee/100).toFixed(2), to]);
+      if (fee) rows.push(['Tasu', money(amt*r*fee/100), to]);
       rows.push(['Sama summa muudes', '', '', 0, 'sec']);
       ['EUR','USD','GBP','SEK','NOK','DKK','PLN','CHF'].filter(c => c !== from && c !== to).slice(0, 6)
-        .forEach(c => { const x = FX.conv(amt, from, c); if (x != null) rows.push([c + ' – ' + (FXN[c]||''), x.toFixed(2), c]); });
+        .forEach(c => { const x = FX.conv(amt, from, c); if (x != null) rows.push([c + ' – ' + (FXN[c]||''), money(x), c]); });
       return rows;
     } },
   div:{ b:'Div %', n:'Dividend', title:'Dividenditootlus',
@@ -1422,7 +1440,7 @@ function makeToolTab(TOOLS, p, ids){
       if (kind === 'sec') { a.className = 'sec'; const z = document.createElement('span'); z.style.display = 'none'; out.append(a, z); return; }
       const b = document.createElement('span');
       b.className = (kind ? 'txt ' + kind : 'tap') + (big ? ' big' : '');
-      b.innerHTML = `${val}<em>${u||''}</em>`;
+      b.innerHTML = `${(u === '€' || /^[A-Z]{3}$/.test(u||'')) ? moneyHTML(val) : val}<em>${u||''}</em>`;
       if (!kind) b.addEventListener('click', () => { const n = parseFloat(String(val).replace(/\s/g,'')); if (isFinite(n)) { insertValue(n); showTab('calc'); } });
       out.append(a, b);
     });
@@ -1591,8 +1609,31 @@ if (document.fonts) document.fonts.ready.then(fitRes);
 
 /* ===================== ÄPP (PWA) ===================== */
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  const hadCtl = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  // uus versioon võttis üle -> lae leht korra uuesti
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtl && !reloading) { reloading = true; location.reload(); } });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(reg => {
+      reg.update().catch(() => {});
+      // kontrolli uuendust iga kord, kui äpp uuesti esiplaanile tuleb
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    }).catch(() => {});
+  });
 }
+// versiooninupp: kontrolli uuendust käsitsi
+document.getElementById('verBtn').addEventListener('click', async e => {
+  const b = e.currentTarget; b.textContent = 'kontrollin…';
+  try {
+    const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+    if (reg) await reg.update();
+    const r = await fetch('sw.js', {cache: 'no-store'}); const t = await r.text();
+    const m = t.match(/VERSION = '([^']+)'/);
+    if (m && m[1] !== b.dataset.v) { b.textContent = 'uuendan → ' + m[1]; if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } setTimeout(() => location.reload(), 600); return; }
+    b.textContent = b.dataset.v + ' ✓ uusim';
+  } catch(err) { b.textContent = b.dataset.v + ' (pole võrku)'; }
+  setTimeout(() => { b.textContent = b.dataset.v; }, 2500);
+});
 </script>
 </body>
 </html>

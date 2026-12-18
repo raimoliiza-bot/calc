@@ -1,6 +1,6 @@
 // Töökoja kalkulaator – service worker (töötab ka ilma internetita)
 // Uue versiooni avaldamisel muuda VERSION numbrit, siis telefonid laevad uue.
-const VERSION = 'v5';
+const VERSION = 'v7';
 const CACHE = 'kalk-' + VERSION;
 const CORE = [
   './',
@@ -15,7 +15,7 @@ const CORE = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -46,7 +46,10 @@ self.addEventListener('fetch', e => {
   // Leht ise: võrk enne (värske versioon), ilma võrguta puhvrist
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res; })
+      Promise.race([
+        fetch(req, {cache: 'no-store'}),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('aeg')), 4000))
+      ]).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); } return res; })
         .catch(() => caches.match('./index.html'))
     );
     return;
