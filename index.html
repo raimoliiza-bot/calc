@@ -52,7 +52,7 @@ sup{font-size:.58em;line-height:0}
 .top .sp{flex:1}
 
 /* sakid */
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:4px 8px 8px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:4px 8px 8px}
 .tabs .key{height:36px;font-family:var(--cond);font-size:16px}
 
 .view{display:none;flex:1;min-height:0;flex-direction:column;padding:0 8px 8px}
@@ -147,6 +147,44 @@ td,th{padding:6px 6px;border-bottom:1px solid #3e3e3e;text-align:right}
 th{color:var(--mut);font-weight:400;font-size:13px}
 td:first-child,th:first-child{text-align:left;color:var(--acc)}
 tr.hl td{background:#6a5d22}
+.out span.txt{font-family:var(--cond);font-size:16px}
+#ftools{grid-template-columns:repeat(3,1fr)}
+/* valuuta */
+.fxrow{display:flex;gap:6px;align-items:center;margin:7px 0}
+.fxsel{flex:1;min-width:0;background:var(--key);color:var(--acc);border:2px solid var(--edge);border-radius:7px;padding:8px 6px;font-family:var(--cond);font-size:16px}
+.fxsel option{background:#333;color:#eee}
+.fxswap{width:46px;height:42px;font-size:20px;flex:none}
+.fxres{margin-top:8px;background:var(--lcd);border:3px solid #3a3a3a;border-radius:4px;padding:6px 10px;color:var(--lcdtxt);text-align:right}
+.fxres .big{font-family:'DSEG7',var(--cond);font-size:32px;display:block;line-height:1.15;white-space:nowrap;overflow:hidden}
+.fxres small{font-family:var(--cond);font-size:14px;color:var(--lcdfaint)}
+.fxstat{font-family:var(--cond);font-size:13px;color:var(--mut);margin-top:6px}
+.fxstat.ok{color:#9be28f}
+.fxrates{display:grid;grid-template-columns:1fr 92px 26px;gap:5px 6px;align-items:center;margin-top:6px}
+.fxrates span{font-family:var(--cond);font-size:14px;color:var(--txt)}
+.fxrates span small{color:var(--mut);font-size:12px;margin-left:4px}
+.fxrates .ein{padding:6px}
+.fxrates .ed{color:var(--acc);font-size:13px;text-align:center}
+.out span.txt.good{color:#9be28f}
+.out span.txt.bad{color:#ff9b8c}
+.out span.sec{grid-column:1/-1;color:var(--acc)!important;font-family:var(--cond);font-size:13px;margin-top:6px;border-bottom:1px solid #5a5a5a;padding-bottom:2px}
+/* ristvalem */
+.rmode .key{flex-direction:column;height:50px;line-height:1.1}
+.rmode .key small{font-size:11.5px;color:var(--mut)}
+.rmode .key.on small{color:#3a3000}
+.rgrid{display:grid;grid-template-columns:34px 1fr 26px 1fr;gap:8px 4px;align-items:center;margin-top:6px}
+.rgrid .rl{font-family:var(--cond);font-size:16px;color:var(--acc)}
+.rgrid .rarr{text-align:center;font-size:22px;color:var(--mut)}
+.rgrid .ein{text-align:center;font-size:14px;padding:5px 4px}
+.rcell{position:relative}
+.rcell .lin{width:100%;font-size:24px;padding:8px 8px 6px}
+.rbadge{position:absolute;top:-9px;left:-7px;width:24px;height:24px;border-radius:50%;display:none;align-items:center;justify-content:center;
+  font-size:16px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.5);z-index:2}
+.rbadge.mul{display:flex;background:var(--acc);color:#151515}
+.rbadge.div{display:flex;background:var(--mem);color:#fff}
+.rbadge.ans{display:flex;background:#9be28f;color:#151515}
+.rexp{margin-top:12px;background:#3a3a3a;border-radius:8px;padding:10px;font-family:var(--cond);font-size:16px;line-height:1.55;min-height:48px}
+.rexp b{color:var(--acc);font-weight:500}
+.rexp .m{color:var(--acc)} .rexp .d{color:var(--mem)} .rexp .a{color:#9be28f;font-weight:500}
 .medrow{display:grid;grid-template-columns:1fr 66px 62px 34px;gap:5px;align-items:center;margin:5px 0}
 .medh span{font-family:var(--cond);font-size:12px;color:var(--mut);text-align:right}
 .medh span:first-child{text-align:left}
@@ -168,7 +206,8 @@ tr.hl td{background:#6a5d22}
   <button class="key" data-t="tri">△</button>
   <button class="key" data-t="wt">Kaal</button>
   <button class="key" data-t="inch">″↔mm</button>
-  <button class="key" data-t="fin">€ %</button>
+  <button class="key" data-t="fin">€</button>
+  <button class="key" data-t="prob">P %</button>
 </div>
 
 <!-- ============ KALKULAATOR ============ -->
@@ -269,6 +308,26 @@ tr.hl td{background:#6a5d22}
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
       <span class="small">Puuduta tulemust → kalkulaatorisse</span>
       <button class="key clr" id="finClr">Tühjenda</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TÕENÄOSUS ============ -->
+<section class="view scroll" id="v-prob">
+  <div class="ftools" id="ptools"></div>
+  <div class="card">
+    <div class="hdr">
+      <h3 id="pTitle"></h3>
+      <button class="key ibtn" id="pInfoBtn" aria-label="Info">i</button>
+    </div>
+    <div class="info" id="pInfo"></div>
+    <div class="formula" id="pFormula"></div>
+    <div id="pFields"></div>
+    <div class="msg" id="pMsg"></div>
+    <div class="out" id="pOut" style="margin-top:6px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+      <span class="small">Puuduta tulemust → kalkulaatorisse</span>
+      <button class="key clr" id="pClr">Tühjenda</button>
     </div>
   </div>
 </section>
@@ -1008,21 +1067,165 @@ function highlightRow(inch){
 }
 
 /* ===================== FINANTS ===================== */
+/* ===================== VALUUTA ===================== */
+const FX_DEF_DATE = '2026-12-17';
+const FX_DEF = {USD:1.0711, JPY:172.65, CZK:24.495, DKK:7.4758, GBP:0.83848, HUF:365.68, PLN:4.4565, RON:5.3492, SEK:11.3355,
+  CHF:0.9302, ISK:136.40, NOK:10.7600, TRY:54.9552, AUD:1.6631, BRL:6.1274, CAD:1.5465, CNY:7.1818, HKD:8.3904, IDR:19759.17,
+  ILS:3.6033, INR:98.8640, KRW:1440.18, MXN:21.2684, MYR:4.4799, NZD:2.0071, PHP:68.709, SGD:1.3942, THB:36.455, ZAR:18.9361};
+const FXN = {EUR:'euro', USD:'USA dollar', GBP:'naelsterling', SEK:'Rootsi kroon', NOK:'Norra kroon', DKK:'Taani kroon', PLN:'Poola zlott',
+  CHF:'Šveitsi frank', CZK:'Tšehhi kroon', HUF:'Ungari forint', RON:'Rumeenia leu', ISK:'Islandi kroon', TRY:'Türgi liir', JPY:'Jaapani jeen',
+  CNY:'Hiina jüaan', AUD:'Austraalia dollar', CAD:'Kanada dollar', NZD:'Uus-Meremaa dollar', BRL:'Brasiilia reaal', HKD:'Hongkongi dollar',
+  IDR:'Indoneesia ruupia', ILS:'Iisraeli šekel', INR:'India ruupia', KRW:'Korea won', MXN:'Mehhiko peeso', MYR:'Malaisia ringgit',
+  PHP:'Filipiini peeso', SGD:'Singapuri dollar', THB:'Tai baht', ZAR:'LAV rand'};
+const FX = {
+  d: store.get('fx', null) || {rates:{...FX_DEF}, base:{...FX_DEF}, date:FX_DEF_DATE, src:'def', custom:{}, fetched:0, err:''},
+  save(){ store.set('fx', this.d); },
+  list(){ const top = ['EUR','USD','GBP','SEK','NOK','DKK','PLN','CHF']; return [...top, ...Object.keys(this.d.rates).filter(c => !top.includes(c)).sort()]; },
+  rate(c){ return c === 'EUR' ? 1 : this.d.rates[c]; },
+  conv(a, f, t){ const rf = this.rate(f), rt = this.rate(t); if (!rf || !rt) return null; return a / rf * rt; },
+  reset(){ this.d.rates = {...this.d.base}; this.d.custom = {}; this.save(); },
+  async fetch(manual){
+    const urls = ['https://api.frankfurter.dev/v1/latest?base=EUR', 'https://api.frankfurter.app/latest?from=EUR'];
+    for (const u of urls) {
+      try {
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 7000);
+        const r = await fetch(u, {signal: ctl.signal}); clearTimeout(tm);
+        if (!r.ok) continue;
+        const j = await r.json();
+        if (!j || !j.rates || !j.rates.USD) continue;
+        this.d.base = {...this.d.base, ...j.rates};
+        Object.keys(j.rates).forEach(c => { if (!this.d.custom[c]) this.d.rates[c] = j.rates[c]; });
+        this.d.date = j.date; this.d.src = 'net'; this.d.fetched = Date.now(); this.d.err = '';
+        this.save(); return true;
+      } catch(e) {}
+    }
+    this.d.err = manual ? 'Uuendamine ei õnnestunud (ühendus puudub või leht ei luba). Kasutan salvestatud kursse.' : '';
+    this.save(); return false;
+  },
+  status(){
+    const el = $('#fxStat'); if (!el) return;
+    const dt = this.d.date ? this.d.date.split('-').reverse().join('.') : '?';
+    const nc = Object.keys(this.d.custom).length;
+    el.className = 'fxstat' + (this.d.src === 'net' && !this.d.err ? ' ok' : '');
+    el.textContent = (this.d.err ? this.d.err + ' ' : '') + `EKP kurss ${dt}` + (this.d.src === 'net' ? ' (uuendatud internetist)' : ' (salvestatud)') + (nc ? ` · muudetud kursse: ${nc} ✎` : '');
+  },
+  drawRates(ctx){
+    const box = $('#fxRates'); if (!box) return;
+    box.innerHTML = '<span style="color:var(--mut);font-size:12px">1 EUR =</span><span></span><span></span>';
+    this.list().filter(c => c !== 'EUR').forEach(c => {
+      const a = document.createElement('span'); a.innerHTML = `${c}<small>${FXN[c] || ''}</small>`;
+      const i = document.createElement('input'); i.className = 'ein num'; i.inputMode = 'decimal'; i.value = this.d.rates[c];
+      const m = document.createElement('span'); m.className = 'ed'; m.textContent = this.d.custom[c] ? '✎' : '';
+      i.addEventListener('input', () => { const v = parseVal(i.value); if (v > 0) { this.d.rates[c] = v; this.d.custom[c] = 1; m.textContent = '✎'; this.save(); ctx.calc(); } });
+      box.append(a, i, m);
+    });
+  }
+};
+if (navigator.onLine !== false && location.protocol.startsWith('http') && Date.now() - (FX.d.fetched || 0) > 6*3600*1000) {
+  FX.fetch(false).then(ok => { if (!ok) return; try { FX.drawRates({calc(){ finTab.refresh(); }}); finTab.refresh(); } catch(e){} });
+}
+
 /* Tööriist: f = lahendatavad väljad (täida `need` tükki, ülejäänud arvutatakse),
    x = lisaväljad (alati sisestus), out = tulemused [silt, väärtus, ühik, suur?] */
 const has = v => v != null;
 const FIN = {
-  rist:{ b:'A:B', n:'Ristvalem', title:'Ristvalem (võrdekujuline)',
-    formula:'<b>A</b> : <b>B</b> = <b>C</b> : <b>X</b> &nbsp;→&nbsp; X = B · C / A',
-    info:'Täida ükskõik millised 3 välja, neljas arvutatakse.<br>Näide: 3 kg maksab 12 € → 5 kg = ? &nbsp;(A=3, B=12, C=5).<br>Toimib ka valuutakursi, tootlikkuse, kulu ühiku kohta jms puhul.',
+  rist:{ b:'A → B', n:'Ristvalem', title:'Ristvalem',
+    formula:'Kirjuta 3 teada arvu, neljas tuleb ise. Kollane × = korruta, lilla ÷ = jaga.',
+    info:'<b>Otse</b> – mida rohkem ühte, seda rohkem teist (kogus ja hind, mm ja tollid, aeg ja toodang).<br>Näide: 3 kg maksab 12 € → 5 kg maksab ? → <b>20 €</b>.<br><br><b>Pöördvõrdeline</b> – mida rohkem ühte, seda vähem teist (töötajad ja päevad, kiirus ja aeg).<br>Näide: 3 töölist teevad töö 12 päevaga → 5 töölist teevad ? → <b>7,2 päevaga</b>.<br><br>Ühikute lahtrid ülal on valikulised – need lähevad lahenduse lausesse.',
     need:3, f:[['A','A'],['B','B'],['C','C'],['X','X']],
-    solve(v){
-      if (!has(v.X)) { if (!v.A) return {err:'A ei tohi olla 0'}; v.X = v.B*v.C/v.A; }
-      else if (!has(v.A)) { if (!v.X) return {err:'X ei tohi olla 0'}; v.A = v.B*v.C/v.X; }
-      else if (!has(v.B)) { if (!v.C) return {err:'C ei tohi olla 0'}; v.B = v.A*v.X/v.C; }
-      else if (!has(v.C)) { if (!v.B) return {err:'B ei tohi olla 0'}; v.C = v.A*v.X/v.B; }
+    pairs(st){ return st.mode==='i' ? [['A','B'],['C','X']] : [['A','X'],['B','C']]; },
+    solve(v, x, st){
+      const u = ['A','B','C','X'].find(k => !has(v[k]));
+      if (!u) return v;
+      const pr = this.pairs(st);
+      const own = pr.find(p => p.includes(u)), other = pr.find(p => !p.includes(u));
+      const d = own.find(k => k !== u);
+      if (!v[d]) return {err:'Jagaja ei tohi olla 0'};
+      v[u] = v[other[0]] * v[other[1]] / v[d];
       return v;
-    }, out:() => [] },
+    },
+    layout(box, bind, st, ctx){
+      box.innerHTML = `
+        <div class="seg rmode"><button class="key" data-m="d">Otse<small>rohkem → rohkem</small></button><button class="key" data-m="i">Pöördvõrdeline<small>rohkem → vähem</small></button></div>
+        <div class="rgrid">
+          <span></span><input class="ein" id="rU1" placeholder="ühik, nt kg" autocomplete="off"><span></span><input class="ein" id="rU2" placeholder="ühik, nt €" autocomplete="off">
+          <span class="rl">Kui</span><div class="rcell"><span class="rbadge" id="bA"></span><input class="lin" id="${ctx.p}_A" inputmode="decimal" autocomplete="off"></div>
+          <span class="rarr">→</span><div class="rcell"><span class="rbadge" id="bB"></span><input class="lin" id="${ctx.p}_B" inputmode="decimal" autocomplete="off"></div>
+          <span class="rl">siis</span><div class="rcell"><span class="rbadge" id="bC"></span><input class="lin" id="${ctx.p}_C" inputmode="decimal" autocomplete="off"></div>
+          <span class="rarr">→</span><div class="rcell"><span class="rbadge" id="bX"></span><input class="lin" id="${ctx.p}_X" inputmode="decimal" autocomplete="off" placeholder="?"></div>
+        </div>
+        <div class="rexp" id="rExp"></div>`;
+      ['A','B','C','X'].forEach(k => bind($('#'+ctx.p+'_'+k), k, 'f'));
+      st.mode = st.mode || 'd';
+      $$('.rmode .key').forEach(b => {
+        b.classList.toggle('on', b.dataset.m === st.mode);
+        b.addEventListener('click', () => { st.mode = b.dataset.m; $$('.rmode .key').forEach(x => x.classList.toggle('on', x === b)); ctx.save(); ctx.calc(); });
+      });
+      [['rU1','u1'],['rU2','u2']].forEach(([id, key]) => { const e = $('#'+id); e.value = st[key] || ''; e.addEventListener('input', () => { st[key] = e.value; ctx.save(); ctx.calc(); }); });
+    },
+    after(v, st){
+      ['A','B','C','X'].forEach(k => { const b = $('#b'+k); if (b) { b.className = 'rbadge'; b.textContent = ''; } });
+      const ex = $('#rExp'); if (!ex) return;
+      if (!v) { ex.innerHTML = st.mode==='i' ? 'Näide: <b>3</b> töölist → <b>12</b> päeva, siis <b>5</b> töölist → <b>?</b> päeva' : 'Näide: <b>3</b> kg → <b>12</b> €, siis <b>5</b> kg → <b>?</b> €'; return; }
+      const all = ['A','B','C','X'];
+      const u = all.find(k => !st.order.includes(k));
+      const pr = this.pairs(st);
+      const own = pr.find(p => p.includes(u)), other = pr.find(p => !p.includes(u)), d = own.find(k => k !== u);
+      const set = (k, cls, t) => { const b = $('#b'+k); b.className = 'rbadge ' + cls; b.textContent = t; };
+      set(other[0], 'mul', '×'); set(other[1], 'mul', '×'); set(d, 'div', '÷'); set(u, 'ans', '=');
+      const f = k => fmt(v[k], 4);
+      const u1 = st.u1 ? ' ' + st.u1 : '', u2 = st.u2 ? ' ' + st.u2 : '';
+      ex.innerHTML = `<span class="m">${f(other[0])}</span> × <span class="m">${f(other[1])}</span> ÷ <span class="d">${f(d)}</span> = <span class="a">${f(u)}</span><br>` +
+        `Kui ${f('A')}${u1} → ${f('B')}${u2}, siis ${f('C')}${u1} → <span class="a">${f('X')}${u2}</span>`;
+    },
+    out:() => [] },
+  fx:{ b:'€ ⇄ $', n:'Valuuta', title:'Valuutakursid',
+    formula:'EKP viitekursid (1 EUR = …). Kursse saab allpool muuta.',
+    info:'Kursid on Euroopa Keskpanga ametlikud viitekursid – samad, mida avaldab Eesti Pank. GitHubis avatuna uuendab äpp need ise internetist (iga 6 h järel), ilma netita kasutab viimati salvestatud kursse.<br><br>Pangatasu % – pangad ja kaardid lisavad kursile tavaliselt 0,5–3 % juurde; sisesta, et näha tegelikku summat.<br><br>Kurssi muutes läheb see ✎-märgiga „sinu kursiks” ja automaatne uuendus seda üle ei kirjuta, kuni vajutad „Taasta”.',
+    need:0, f:[],
+    layout(box, bind, st, ctx){
+      const opts = FX.list().map(c => `<option value="${c}">${c} – ${FXN[c] || c}</option>`).join('');
+      box.innerHTML = `
+        <div class="row"><label>Summa</label><input class="lin" id="fxAmt" inputmode="decimal" autocomplete="off"></div>
+        <div class="fxrow"><select class="fxsel" id="fxFrom">${opts}</select><button class="key fxswap" id="fxSwap">⇄</button><select class="fxsel" id="fxTo">${opts}</select></div>
+        <div class="row"><label>Pangatasu<small>valikuline</small></label><input class="lin" id="fxFee" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">%</span></div>
+        <div class="fxres" id="fxRes"><span class="big">-</span><small></small></div>
+        <div class="fxstat" id="fxStat"></div>
+        <details id="fxEd" style="margin-top:8px"><summary>Kõik kursid (muuda)</summary>
+          <div class="fxrates" id="fxRates"></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px">
+            <button class="key clr" id="fxFetch">Uuenda internetist</button>
+            <button class="key clr" id="fxReset">Taasta EKP kursid</button>
+          </div>
+        </details>`;
+      const amt = $('#fxAmt'), from = $('#fxFrom'), to = $('#fxTo'), fee = $('#fxFee');
+      amt.value = st.amt ?? '100'; from.value = st.from || 'EUR'; to.value = st.to || 'USD'; fee.value = st.fee || '';
+      const upd = () => { st.amt = amt.value; st.from = from.value; st.to = to.value; st.fee = fee.value; ctx.save(); ctx.calc(); };
+      [amt, fee].forEach(e => e.addEventListener('input', upd));
+      [from, to].forEach(e => e.addEventListener('change', upd));
+      $('#fxSwap').addEventListener('click', () => { const t = from.value; from.value = to.value; to.value = t; upd(); });
+      FX.drawRates(ctx);
+      $('#fxFetch').addEventListener('click', () => FX.fetch(true).then(() => { FX.drawRates(ctx); ctx.calc(); }));
+      $('#fxReset').addEventListener('click', () => { FX.reset(); FX.drawRates(ctx); ctx.calc(); });
+    },
+    out(){
+      const amt = parseVal($('#fxAmt')?.value), from = $('#fxFrom')?.value, to = $('#fxTo')?.value;
+      const fee = parseVal($('#fxFee')?.value) || 0;
+      FX.status();
+      const res = $('#fxRes');
+      if (amt == null || !from) { res.innerHTML = '<span class="big">-</span><small></small>'; return []; }
+      const r = FX.conv(1, from, to);
+      if (r == null) { res.innerHTML = '<span class="big">-</span><small>kurss puudub</small>'; return []; }
+      const val = amt * r * (1 - fee/100);
+      const nd = Math.abs(val) >= 1000 ? 2 : Math.abs(val) >= 1 ? 2 : 4;
+      res.innerHTML = `<span class="big">${val.toFixed(nd)}</span><small>${fmt(amt)} ${from} = … ${to}${fee ? ` (−${fmt(fee)} % tasu)` : ''}</small>`;
+      const rows = [['Kurss', `1 ${from} = ${fmt(r, 6)} ${to}`, '', 0, 'txt'], ['Pöördkurss', `1 ${to} = ${fmt(1/r, 6)} ${from}`, '', 0, 'txt']];
+      if (fee) rows.push(['Tasu', (amt*r*fee/100).toFixed(2), to]);
+      rows.push(['Sama summa muudes', '', '', 0, 'sec']);
+      ['EUR','USD','GBP','SEK','NOK','DKK','PLN','CHF'].filter(c => c !== from && c !== to).slice(0, 6)
+        .forEach(c => { const x = FX.conv(amt, from, c); if (x != null) rows.push([c + ' – ' + (FXN[c]||''), x.toFixed(2), c]); });
+      return rows;
+    } },
   div:{ b:'Div %', n:'Dividend', title:'Dividenditootlus',
     formula:'tootlus % = dividend aastas / hind × 100',
     info:'Täida 2 välja kolmest (hind, dividend, tootlus), kolmas arvutatakse. Dividend = aastane dividend aktsia kohta (kvartaalne × 4).<br>Lisaväljad: aktsiate arv → aastane tulu; maks % → netotulu; sihttulu → mitu aktsiat/kui suur investeering on vaja.',
@@ -1127,102 +1330,259 @@ const FIN = {
     },
     out:(v) => [['Kogumuutus', fmt((v.L/v.A-1)*100, 4), '%', 1]] }
 };
-let finTool = store.get('fin', 'rist');
-if (!FIN[finTool]) finTool = 'rist';
-let finState = store.get('finState', {});
-function fst(){ return finState[finTool] || (finState[finTool] = {order:[], vals:{}}); }
-function saveFin(){ store.set('finState', finState); }
-
-function buildFinTools(){
-  const box = $('#ftools'); box.innerHTML = '';
-  Object.entries(FIN).forEach(([k, t]) => {
-    const b = document.createElement('button');
-    b.className = 'key' + (k===finTool ? ' on' : '');
-    b.innerHTML = `<b>${t.b}</b>${t.n}`;
-    b.addEventListener('click', () => { finTool = k; store.set('fin', k); buildFinTools(); buildFin(); });
-    box.appendChild(b);
-  });
-}
-function buildFin(){
-  const t = FIN[finTool], st = fst();
-  $('#finTitle').textContent = t.title;
-  $('#finInfo').innerHTML = t.info;
-  $('#finFormula').innerHTML = t.formula;
-  const box = $('#finFields'); box.innerHTML = '';
-  const addRow = (k, l, u, ph, kind) => {
-    const r = document.createElement('div'); r.className = 'row';
-    r.innerHTML = `<label>${l}</label><input class="lin" id="f_${k}" inputmode="decimal" autocomplete="off" placeholder="${ph||''}"><span class="u">${u||''}</span>`;
-    box.appendChild(r);
-    const inp = r.querySelector('input');
-    inp.dataset.kind = kind;
-    if (kind==='x') inp.value = st.vals[k] ?? '';
-    else if (st.order.includes(k)) inp.value = st.vals[k] ?? '';
-    inp.addEventListener('input', () => {
-      st.vals[k] = inp.value;
-      if (kind==='f') {
-        st.order = st.order.filter(x => x!==k);
-        if (inp.value.trim()!=='') st.order.unshift(k);
-        st.order = st.order.slice(0, t.need);
-      }
-      saveFin(); calcFin();
-    });
-    inp.addEventListener('focus', () => { if (inp.classList.contains('calc')) inp.select(); });
-  };
-  t.f.forEach(([k,l,u]) => addRow(k, l, u, '', 'f'));
-  if (t.x && t.f.length) { const hr = document.createElement('div'); hr.className = 'small'; hr.style.margin = '10px 0 0'; hr.textContent = 'Lisaks (valikuline):'; box.appendChild(hr); }
-  (t.x||[]).forEach(([k,l,u,def]) => addRow(k, l, u, def ? def : (t.f.length ? 'valikuline' : ''), 'x'));
-  calcFin();
-}
-function calcFin(){
-  const t = FIN[finTool], st = fst();
-  const msg = $('#finMsg'), out = $('#finOut');
-  msg.className = 'msg'; msg.textContent = ''; out.innerHTML = '';
-  const v = {}, x = {};
-  t.f.forEach(([k]) => {
-    const inp = $('#f_'+k); const given = st.order.includes(k);
-    inp.classList.toggle('given', given); inp.classList.remove('calc');
-    if (!given) inp.value = '';
-    v[k] = null;
-  });
-  (t.x||[]).forEach(([k,,,def]) => { const val = parseVal($('#f_'+k).value); x[k] = val!=null ? val : (def!=null ? +def : null); });
-  let solved = v;
-  if (t.need) {
-    if (st.order.length < t.need) { msg.textContent = `Sisestatud ${st.order.length}/${t.need}`; return; }
-    for (const k of st.order) {
-      const val = parseVal($('#f_'+k).value);
-      if (val==null) { msg.className = 'msg err'; msg.textContent = 'Kontrolli väärtust'; return; }
-      v[k] = val;
-    }
-    solved = t.solve({...v}, x);
-    if (solved.err) { msg.className = 'msg err'; msg.textContent = solved.err; return; }
-    if (t.f.some(([k]) => !isFinite(solved[k]))) { msg.className = 'msg err'; msg.textContent = 'Neist andmetest lahendit ei saa'; return; }
-    t.f.forEach(([k,,u]) => {
-      if (st.order.includes(k)) return;
-      const inp = $('#f_'+k);
-      inp.value = u==='€' ? solved[k].toFixed(2) : fmt(solved[k], 4);
-      inp.classList.add('calc');
+function makeToolTab(TOOLS, p, ids){
+  let cur = store.get(p+'Tool', Object.keys(TOOLS)[0]);
+  if (!TOOLS[cur]) cur = Object.keys(TOOLS)[0];
+  let state = store.get(p+'State', {});
+  const st = () => state[cur] || (state[cur] = {order:[], vals:{}});
+  const save = () => store.set(p+'State', state);
+  const ctx = { p, save, calc: () => calc() };
+  function tools(){
+    const box = $(ids.tools); box.innerHTML = '';
+    Object.entries(TOOLS).forEach(([k, t]) => {
+      const b = document.createElement('button');
+      b.className = 'key' + (k===cur ? ' on' : '');
+      b.innerHTML = `<b>${t.b}</b>${t.n}`;
+      b.addEventListener('click', () => { cur = k; store.set(p+'Tool', k); tools(); build(); });
+      box.appendChild(b);
     });
   }
-  const rows = t.out(solved, x);
-  if (rows === null) { msg.textContent = 'Täida väljad'; return; }
-  rows.forEach(([l, val, u, big]) => {
-    const a = document.createElement('span'); a.textContent = l;
-    const b = document.createElement('span'); b.className = 'tap' + (big ? ' big' : '');
-    b.innerHTML = `${val}<em>${u||''}</em>`;
-    b.addEventListener('click', () => { const n = parseFloat(String(val).replace(/\s/g,'')); if (isFinite(n)) { insertValue(n); showTab('calc'); } });
-    out.append(a, b);
-  });
+  function bind(inp, k, kind){
+    const t = TOOLS[cur], S = st();
+    inp.dataset.kind = kind;
+    if (kind==='x') inp.value = S.vals[k] ?? '';
+    else if (S.order.includes(k)) inp.value = S.vals[k] ?? '';
+    inp.addEventListener('input', () => {
+      S.vals[k] = inp.value;
+      if (kind==='f') {
+        S.order = S.order.filter(x => x!==k);
+        if (inp.value.trim()!=='') S.order.unshift(k);
+        S.order = S.order.slice(0, t.need);
+      }
+      save(); calc();
+    });
+    inp.addEventListener('focus', () => { if (inp.classList.contains('calc')) inp.select(); });
+  }
+  function build(){
+    const t = TOOLS[cur], S = st();
+    $(ids.title).textContent = t.title;
+    $(ids.info).innerHTML = t.info;
+    $(ids.formula).innerHTML = t.formula;
+    const box = $(ids.fields); box.innerHTML = '';
+    if (t.layout) { t.layout(box, bind, S, ctx); calc(); return; }
+    const addRow = (k, l, u, ph, kind) => {
+      const r = document.createElement('div'); r.className = 'row';
+      r.innerHTML = `<label>${l}</label><input class="lin" id="${p}_${k}" inputmode="decimal" autocomplete="off" placeholder="${ph||''}"><span class="u">${u||''}</span>`;
+      box.appendChild(r);
+      bind(r.querySelector('input'), k, kind);
+    };
+    t.f.forEach(([k,l,u]) => addRow(k, l, u, '', 'f'));
+    if (t.x && t.f.length) { const hr = document.createElement('div'); hr.className = 'small'; hr.style.margin = '10px 0 0'; hr.textContent = 'Lisaks (valikuline):'; box.appendChild(hr); }
+    (t.x||[]).forEach(([k,l,u,def,ph]) => addRow(k, l, u, ph || (def ? def : (t.f.length ? 'valikuline' : '')), 'x'));
+    calc();
+  }
+  function calc(){
+    const t = TOOLS[cur], S = st();
+    const msg = $(ids.msg), out = $(ids.out);
+    msg.className = 'msg'; msg.textContent = ''; out.innerHTML = '';
+    const v = {}, x = {};
+    t.f.forEach(([k]) => {
+      const inp = $('#'+p+'_'+k); const given = S.order.includes(k);
+      inp.classList.toggle('given', given); inp.classList.remove('calc');
+      if (!given) inp.value = '';
+      v[k] = null;
+    });
+    (t.x||[]).forEach(([k,,,def]) => { const val = parseVal($('#'+p+'_'+k).value); x[k] = val!=null ? val : (def!=null ? +def : null); });
+    let solved = v;
+    const fail = (m) => { msg.className = 'msg err'; msg.textContent = m; t.after && t.after(null, S); };
+    if (t.need) {
+      if (S.order.length < t.need) { msg.textContent = `Sisestatud ${S.order.length}/${t.need}`; t.after && t.after(null, S); return; }
+      for (const k of S.order) {
+        const val = parseVal($('#'+p+'_'+k).value);
+        if (val==null) return fail('Kontrolli väärtust');
+        v[k] = val;
+      }
+      solved = t.solve({...v}, x, S);
+      if (solved.err) return fail(solved.err);
+      if (t.f.some(([k]) => !isFinite(solved[k]))) return fail('Neist andmetest lahendit ei saa');
+      t.f.forEach(([k,,u]) => {
+        if (S.order.includes(k)) return;
+        const inp = $('#'+p+'_'+k);
+        inp.value = u==='€' ? solved[k].toFixed(2) : fmt(solved[k], 4);
+        inp.classList.add('calc');
+      });
+    }
+    t.after && t.after(solved, S);
+    let rows;
+    try { rows = t.out(solved, x); } catch(e){ rows = null; }
+    if (rows === null) { msg.textContent = 'Täida väljad'; return; }
+    if (rows && rows.err) { msg.className = 'msg err'; msg.textContent = rows.err; return; }
+    rows.forEach(([l, val, u, big, kind]) => {
+      const a = document.createElement('span'); a.textContent = l;
+      if (kind === 'sec') { a.className = 'sec'; const z = document.createElement('span'); z.style.display = 'none'; out.append(a, z); return; }
+      const b = document.createElement('span');
+      b.className = (kind ? 'txt ' + kind : 'tap') + (big ? ' big' : '');
+      b.innerHTML = `${val}<em>${u||''}</em>`;
+      if (!kind) b.addEventListener('click', () => { const n = parseFloat(String(val).replace(/\s/g,'')); if (isFinite(n)) { insertValue(n); showTab('calc'); } });
+      out.append(a, b);
+    });
+  }
+  $(ids.infoBtn).addEventListener('click', () => $(ids.info).classList.toggle('on'));
+  $(ids.clr).addEventListener('click', () => { const keep = st(); state[cur] = {order:[], vals:{}, mode: keep.mode, u1: keep.u1, u2: keep.u2}; save(); build(); });
+  return { init(){ tools(); build(); }, refresh(){ calc(); } };
 }
-$('#finInfoBtn').addEventListener('click', () => $('#finInfo').classList.toggle('on'));
-$('#finClr').addEventListener('click', () => { finState[finTool] = {order:[], vals:{}}; saveFin(); buildFin(); });
+const finTab = makeToolTab(FIN, 'f', {tools:'#ftools', title:'#finTitle', info:'#finInfo', formula:'#finFormula', fields:'#finFields', msg:'#finMsg', out:'#finOut', infoBtn:'#finInfoBtn', clr:'#finClr'});
+
+/* ===================== TÕENÄOSUS ===================== */
+function lgam(z){   // ln Γ(z), Lanczos
+  const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI*z)) - lgam(1-z);
+  z -= 1; let a = c[0]; const t = z + g + 0.5;
+  for (let i=1;i<9;i++) a += c[i]/(z+i);
+  return 0.5*Math.log(2*Math.PI) + (z+0.5)*Math.log(t) - t + Math.log(a);
+}
+const lnFact = n => lgam(n+1);
+const lnC = (n, k) => lnFact(n) - lnFact(k) - lnFact(n-k);
+function nCr(n, k){
+  if (k < 0 || k > n) return 0;
+  if (n <= 1000) { k = Math.min(k, n-k); let r = 1; for (let i=1;i<=k;i++) r = r*(n-k+i)/i; return Math.round(r) || r; }
+  return Math.exp(lnC(n, k));
+}
+const isInt = v => v != null && Math.abs(v - Math.round(v)) < 1e-9;
+const pct = (x, d=2) => fmt(x*100, d);
+function oneIn(prob){ return prob > 0 ? '1 : ' + fmt(1/prob, prob > 0.01 ? 2 : 0) : '–'; }
+function toFracOdds(k){   // kümnendkoef → murdkoef
+  const v = k - 1; let best = [Math.round(v), 1], err = Math.abs(v - Math.round(v));
+  for (let d=2; d<=20; d++){ const n = Math.round(v*d), e = Math.abs(v - n/d); if (e < err - 1e-9) { err = e; best = [n, d]; } }
+  const g = gcd(best[0], best[1]) || 1;
+  return (best[0]/g) + '/' + (best[1]/g);
+}
+const PROB = {
+  koef:{ b:'1.85', n:'Koef ↔ %', title:'Koefitsient ja tõenäosus',
+    formula:'tõenäosus % = 100 / koefitsient',
+    info:'Täida koefitsient või tõenäosus, teine arvutatakse. Koefitsient on Euroopa (kümnend)kuju, nt 1.85.<br>Panus → näed väljamakset ja kasumit.',
+    need:1, f:[['K','Koefitsient'],['P','Tõenäosus','%']],
+    x:[['S','Panus','€','10']],
+    solve(v){ if (!has(v.P)) { if (v.K <= 1) return {err:'Koefitsient peab olema üle 1'}; v.P = 100/v.K; } else { if (v.P<=0 || v.P>100) return {err:'Tõenäosus 0–100 %'}; v.K = 100/v.P; } return v; },
+    out(v, x){
+      const am = v.K >= 2 ? '+' + Math.round((v.K-1)*100) : String(Math.round(-100/(v.K-1)));
+      const r = [['Murdkoefitsient', toFracOdds(v.K), '', 0, 'txt'], ['Ameerika koef', am, '', 0, 'txt'], ['Šanss', oneIn(v.P/100), '', 0, 'txt']];
+      if (x.S) r.push(['Väljamakse', money(x.S*v.K), '€', 1], ['Kasum', money(x.S*(v.K-1)), '€']);
+      return r;
+    } },
+  marg:{ b:'Σ%', n:'Marginaal', title:'Kihlveokontori marginaal',
+    formula:'marginaal = Σ (1 / koef) − 1',
+    info:'Sisesta kõigi tulemuste koefitsiendid (2 või 3, nt 1 – X – 2). Näed, kui palju kontor endale võtab ja milline oleks õiglane koefitsient ilma marginaalita.',
+    need:0, f:[], x:[['K1','Koef 1'],['K2','Koef 2<small>X või 2</small>'],['K3','Koef 3','', null, 'valikuline']],
+    out(v, x){
+      const ks = [x.K1, x.K2, x.K3].filter(k => k);
+      if (ks.length < 2) return null;
+      if (ks.some(k => k <= 1)) return {err:'Koefitsiendid peavad olema üle 1'};
+      const sum = ks.reduce((a, k) => a + 1/k, 0);
+      const r = [['Marginaal', fmt((sum-1)*100, 2), '%', 1], ['Tagastus mängijale', fmt(100/sum, 2), '%']];
+      ks.forEach((k, i) => { r.push([`Tulemus ${i+1}`, '', '', 0, 'sec']); r.push(['Õiglane tõenäosus', fmt(100/k/sum, 2), '%'], ['Õiglane koef', fmt(k*sum, 3), '']); });
+      return r;
+    } },
+  ev:{ b:'EV', n:'Value / Kelly', title:'Value-panus ja Kelly',
+    formula:'EV = sinu tõenäosus × koef − 1',
+    info:'Kui sinu hinnatud tõenäosus on suurem kui koefitsiendi oma, on panus „value” (EV > 0).<br>Kelly näitab optimaalset panust panga suhtes. Täis-Kelly on väga kõikuv – tavaliselt kasutatakse 1/4 (25 %).',
+    need:0, f:[], x:[['K','Koefitsient'],['P','Sinu hinnang','%'],['B','Pank','€', null, 'valikuline'],['F','Kelly osa','%','25']],
+    out(v, x){
+      if (!x.K || !x.P) return null;
+      if (x.K <= 1) return {err:'Koefitsient peab olema üle 1'};
+      const p = x.P/100, ev = p*x.K - 1, kelly = ev/(x.K-1);
+      const r = [['Koef tõenäosus', fmt(100/x.K, 2), '%'], ['Õiglane koef', fmt(1/p, 3), ''], ['EV panuse kohta', fmt(ev*100, 2), '%', 1],
+        ['Hinnang', ev > 0 ? 'Value ✓' : 'Ei ole value ✗', '', 0, 'txt ' + (ev > 0 ? 'good' : 'bad')]];
+      if (ev > 0) {
+        r.push(['Täis-Kelly', fmt(kelly*100, 2), '% pangast'], [`Kelly ${fmt(x.F)} %`, fmt(kelly*x.F, 2), '% pangast']);
+        if (x.B) r.push(['Soovitatav panus', money(x.B*kelly*x.F/100), '€', 1]);
+      }
+      return r;
+    } },
+  outs:{ b:'♠ Outs', n:'Pokker', title:'Pokker: outs ja pot odds',
+    formula:'flop → river ≈ outs × 4 · turn → river ≈ outs × 2',
+    info:'Outs = kaardid, mis teevad su käe parimaks (nt mastikäe tõmme = 9, avatud rida = 8, gutshot = 4).<br>Pott + maksmisele kuuluv summa → vajalik equity. Kui su võiduvõimalus on sellest suurem, on call kasumlik.<br>Täpne arvutus: 47 nägemata kaarti flopil, 46 turnil.',
+    need:0, f:[], x:[['O','Outs','tk'],['Pt','Pott<small>koos vastase panusega</small>','', null, 'valikuline'],['C','Call<small>sinu maksta</small>','', null, 'valikuline']],
+    out(v, x){
+      const O = x.O; if (O == null) return null;
+      if (O < 0 || O > 46 || !isInt(O)) return {err:'Outs 0–46'};
+      const turn = O/47, river = O/46, both = 1 - ((47-O)*(46-O))/(47*46);
+      const r = [['Flop → river (2 kaarti)', pct(both, 1), '%', 1], ['… rusikareegel ×4', fmt(O*4), '%'],
+        ['Flop → turn (1 kaart)', pct(turn, 1), '%'], ['Turn → river (1 kaart)', pct(river, 1), '%', 1], ['… rusikareegel ×2', fmt(O*2), '%']];
+      if (x.Pt && x.C) {
+        const need = x.C/(x.Pt + x.C);
+        r.push(['Pot odds', '', '', 0, 'sec'], ['Pot odds', fmt(x.Pt/x.C, 2) + ' : 1', '', 0, 'txt'], ['Vajalik equity', pct(need, 1), '%', 1],
+          ['Turnil (1 kaart)', river >= need ? 'Call ✓' : 'Fold ✗', '', 0, 'txt ' + (river >= need ? 'good' : 'bad')],
+          ['Flopil all-in vastu', both >= need ? 'Call ✓' : 'Fold ✗', '', 0, 'txt ' + (both >= need ? 'good' : 'bad')]);
+      }
+      return r;
+    } },
+  binom:{ b:'n, k, p', n:'Binoom', title:'Binoomjaotus – mitu korda õnnestub',
+    formula:'P(k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ',
+    info:'n sõltumatut katset, igaühe õnnestumise tõenäosus p. Mis on tõenäosus, et õnnestub täpselt / vähemalt / kuni k korda?<br>Näited: 10 panust koefiga 2.0 (p = 50 %) – vähemalt 6 võitu? 200 detaili, praagi % 1,5 – rohkem kui 5 praaki?',
+    need:0, f:[], x:[['N','Katseid n','tk'],['K','Õnnestumisi k','tk'],['P','Tõenäosus p','%']],
+    out(v, x){
+      const n = x.N, k = x.K, p = x.P != null ? x.P/100 : null;
+      if (n == null || k == null || p == null) return null;
+      if (!isInt(n) || !isInt(k) || n < 0 || k < 0 || k > n) return {err:'n ja k peavad olema täisarvud, k ≤ n'};
+      if (p < 0 || p > 1) return {err:'p peab olema 0–100 %'};
+      if (n > 200000) return {err:'n on liiga suur'};
+      const pmf = i => p === 0 ? (i === 0 ? 1 : 0) : p === 1 ? (i === n ? 1 : 0) : Math.exp(lnC(n, i) + i*Math.log(p) + (n-i)*Math.log(1-p));
+      let le = 0; for (let i=0;i<=k;i++) le += pmf(i);
+      const eq = pmf(k), ge = Math.max(0, 1 - le + eq);
+      return [['Täpselt k korda', pct(eq, 3), '%', 1], ['Vähemalt k korda', pct(ge, 3), '%', 1], ['Kuni k korda', pct(Math.min(1, le), 3), '%'],
+        ['Rohkem kui k', pct(Math.max(0, 1 - le), 3), '%'], ['Vähemalt 1 kord', pct(1 - Math.pow(1-p, n), 3), '%'], ['Oodatav arv', fmt(n*p, 3), 'korda'],
+        ['Hajuvus (σ)', fmt(Math.sqrt(n*p*(1-p)), 3), '']];
+    } },
+  komb:{ b:'nCr', n:'Kombinats.', title:'Kombinatsioonid ja loto',
+    formula:'C(n, k) = n! / (k! (n − k)!)',
+    info:'Mitu erinevat viisi on valida n hulgast k tükki?<br>Kombinatsioon – järjekord ei loe (loto 6/49). Permutatsioon – järjekord loeb (kohad 1., 2., 3.).<br>Sama tulemus on ka kalkulaatoris (n! nupp SHIFT-iga).',
+    need:0, f:[], x:[['N','Kokku n','tk'],['K','Vali k','tk']],
+    out(v, x){
+      const n = x.N, k = x.K; if (n == null || k == null) return null;
+      if (!isInt(n) || !isInt(k) || n < 0 || k < 0 || k > n) return {err:'n ja k peavad olema täisarvud, k ≤ n'};
+      const c = nCr(n, k), perm = Math.exp(lnFact(n) - lnFact(n-k));
+      const r = [['Kombinatsioone C(n,k)', fmt(c), '', 1], ['Permutatsioone P(n,k)', fmt(n <= 170 ? Math.round(perm) : perm), '']];
+      if (n <= 170) r.push(['n!', fmt(Math.exp(lnFact(n)) > 1e15 ? Math.exp(lnFact(n)) : Math.round(Math.exp(lnFact(n)))), '']);
+      r.push(['Ühe kombinatsiooni šanss', oneIn(1/c), '', 0, 'txt'], ['… protsendina', fmt(100/c, 8), '%']);
+      return r;
+    } },
+  eks:{ b:'K×K', n:'Ekspress', title:'Ekspress (kombineeritud panus)',
+    formula:'koguk koef = koef₁ × koef₂ × …',
+    info:'Kõik valikud peavad läbi minema. Koefitsiendid korrutatakse, aga ka kontori marginaal korrutub – mida rohkem valikuid, seda suurem on kontori eelis.',
+    need:0, f:[], x:[['K1','Koef 1'],['K2','Koef 2'],['K3','Koef 3','',null,'valikuline'],['K4','Koef 4','',null,'valikuline'],['K5','Koef 5','',null,'valikuline'],['K6','Koef 6','',null,'valikuline'],['S','Panus','€','10']],
+    out(v, x){
+      const ks = ['K1','K2','K3','K4','K5','K6'].map(k => x[k]).filter(k => k);
+      if (ks.length < 2) return null;
+      if (ks.some(k => k <= 1)) return {err:'Koefitsiendid peavad olema üle 1'};
+      const K = ks.reduce((a, k) => a*k, 1);
+      return [['Valikuid', fmt(ks.length), 'tk'], ['Koondkoefitsient', fmt(K, 3), '', 1], ['Tõenäosus (koef järgi)', fmt(100/K, 3), '%'],
+        ['Šanss', oneIn(1/K), '', 0, 'txt'], ['Väljamakse', money(x.S*K), '€', 1], ['Kasum', money(x.S*(K-1)), '€']];
+    } },
+  kord:{ b:'1−(1−p)ⁿ', n:'Kordused', title:'Korduvad katsed – vähemalt üks kord',
+    formula:'P(vähemalt 1) = 1 − (1 − p)ⁿ',
+    info:'Kui midagi juhtub ühel katsel tõenäosusega p, siis kui tõenäoline on, et see juhtub vähemalt korra n katsega? Ja mitu katset on vaja sihtkindluse saavutamiseks?<br>Näited: täringult kuus (16,67 %) – mitu viset 90 % kindluseks? Praak 2 % – kui tõenäoline on 50 detailist vähemalt üks praak?',
+    need:0, f:[], x:[['P','Tõenäosus p','%'],['N','Katseid n','tk', null, 'valikuline'],['T','Sihtkindlus','%','90']],
+    out(v, x){
+      const p = x.P != null ? x.P/100 : null; if (p == null) return null;
+      if (p <= 0 || p >= 1) return {err:'p peab olema 0–100 % vahel'};
+      const r = [];
+      if (x.N) r.push(['Vähemalt 1 kord n katsega', pct(1 - Math.pow(1-p, x.N), 3), '%', 1], ['Mitte kordagi', pct(Math.pow(1-p, x.N), 3), '%']);
+      const T = x.T/100;
+      if (T > 0 && T < 1) r.push([`Katseid ${fmt(x.T)} % kindluseks`, fmt(Math.ceil(Math.log(1-T)/Math.log(1-p))), 'tk', 1]);
+      r.push(['Keskmiselt iga', fmt(1/p, 2), '. katse'], ['Šanss ühel katsel', oneIn(p), '', 0, 'txt']);
+      return r;
+    } }
+};
+const probTab = makeToolTab(PROB, 'p', {tools:'#ptools', title:'#pTitle', info:'#pInfo', formula:'#pFormula', fields:'#pFields', msg:'#pMsg', out:'#pOut', infoBtn:'#pInfoBtn', clr:'#pClr'});
 
 /* ===================== START ===================== */
 buildShapes();
 buildMatEditor();
 updMat();
 buildTri();
-buildFinTools();
-buildFin();
+finTab.init();
+probTab.init();
 drawHist();
 setMemFlag();
 render();
